@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>KONTAKT | VIR2OSE SOUND STUDIO</title>
+    <title>CONTACT | VIR2OSE SOUND STUDIO</title>
     <link rel="icon" type="image/png" href="NEUE_ASSETS_26/V_logo.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#07070a">
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026.11v">
+    <link rel="stylesheet" href="style.css?v=2026.12a">
 </head>
 
 <body class="mobile-studio-body">
@@ -37,7 +37,7 @@
     <header class="app-header" id="header">
         <div class="header-main-row">
             <div class="header-left">
-                <button class="hamburger-menu" onclick="toggleDrawer()" aria-label="Menü öffnen">
+                <button class="hamburger-menu" onclick="toggleDrawer()" aria-label="Open menu" data-i18n-aria="aria_menu">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -101,7 +101,7 @@
                             <span class="info-icon">📍</span>
                             <div class="info-content">
                                 <strong>Studio Hannover:</strong>
-                                <span>Termine im Studio nach Vereinbarung</span>
+                                <span data-i18n="contact_info_hours">Studio appointments by arrangement</span>
                             </div>
                         </div>
 
@@ -128,12 +128,12 @@
 
                             <div class="input-group-gen">
                                 <label for="name" data-i18n="contact_label_name">NAME</label>
-                                <input type="text" id="name" name="name" required placeholder="Dein Name...">
+                                <input type="text" id="name" name="name" required data-i18n-placeholder="contact_ph_name" placeholder="Your name...">
                             </div>
 
                             <div class="input-group-gen">
                                 <label for="email" data-i18n="contact_label_email">EMAIL</label>
-                                <input type="email" id="email" name="email" required placeholder="deine@email.de...">
+                                <input type="email" id="email" name="email" required data-i18n-placeholder="contact_ph_email" placeholder="your@email.com...">
                             </div>
 
                             <div class="input-group-gen">
@@ -156,15 +156,15 @@
 
                             <div class="input-group-gen">
                                 <label for="message" data-i18n="contact_label_msg">NACHRICHT</label>
-                                <textarea id="message" name="message" rows="5" required placeholder="Beschreibe kurz dein Projekt..."></textarea>
+                                <textarea id="message" name="message" rows="5" required data-i18n-placeholder="contact_ph_msg" placeholder="Briefly describe your project..."></textarea>
                             </div>
 
                             <button type="submit" class="btn-submit-gold" data-i18n="contact_btn_send">
                                 NACHRICHT SENDEN
                             </button>
 
-                            <p style="text-align: center; margin-top: 15px; font-size: 0.75rem; color: #94a3b8;">
-                                Mit dem Absenden erklärst du dich mit unserer <a href="privacy.html" style="color: var(--gold); text-decoration: underline;">Datenschutzerklärung</a> einverstanden.
+                            <p style="text-align: center; margin-top: 15px; font-size: 0.75rem; color: #94a3b8;" data-i18n="contact_privacy_note">
+                                By submitting, you agree to our <a href="privacy.html" style="color: var(--gold); text-decoration: underline;">Privacy Policy</a>.
                             </p>
                         </form>
                     </div>
@@ -172,17 +172,17 @@
 
                 <!-- Google Play Data Safety: Account Deletion Notice -->
                 <div style="margin-top: 36px; padding: 22px 24px; border: 1.5px solid rgba(163, 143, 90, 0.28); border-radius: 8px; background: rgba(16, 18, 24, 0.88); backdrop-filter: blur(12px);">
-                    <h3 style="font-family: 'Segoe UI Historic', sans-serif; color: var(--gold-light); font-size: 0.92rem; letter-spacing: 2px; margin-bottom: 8px;">
-                        🔐 DATENSCHUTZ & KONTO-LÖSCHUNG
+                    <h3 style="font-family: 'Segoe UI Historic', sans-serif; color: var(--gold-light); font-size: 0.92rem; letter-spacing: 2px; margin-bottom: 8px;" data-i18n="contact_del_title">
+                        🔐 PRIVACY & DATA REQUESTS
                     </h3>
-                    <p style="color: #cbd5e1; font-size: 0.85rem; line-height: 1.6; margin: 0;">
-                        Möchtest du dein Konto oder deine Daten aus der Mobile Studio App löschen lassen? Schreibe uns einfach eine Nachricht über dieses Formular oder direkt an 
-                        <a href="mailto:vir2ose@gmail.com" style="color: var(--gold); text-decoration: underline;">vir2ose@gmail.com</a>. Wir bearbeiten deine Anfrage umgehend.
+                    <p style="color: #cbd5e1; font-size: 0.85rem; line-height: 1.6; margin: 0;" data-i18n="contact_del_desc">
+                        Have questions about your privacy or want to submit a data request? Simply send us a message using this form or email
+                        <a href="mailto:studio@waldemar-krucinski.com" style="color: var(--gold); text-decoration: underline;">studio@waldemar-krucinski.com</a>. We process all requests promptly.
                     </p>
                 </div>
 
                 <div style="text-align: center; margin-top: 50px;">
-                    <a href="index.html" class="btn-back-studio" data-i18n="nav_studio">ZURÜCK ZUM STUDIO</a>
+                    <a href="index.html" class="btn-back-studio" data-i18n="nav_back_studio">➔ ZURÜCK ZUM STUDIO</a>
                 </div>
             </div>
         </section>
@@ -196,7 +196,7 @@
         </p>
     </footer>
 
-    <script src="script.js?v=2026.11v"></script>
+    <script src="script.js?v=2026.12a"></script>
 </body>
 
 </html>

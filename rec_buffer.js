@@ -67,7 +67,10 @@
             const itemSize = item.size || (item.blob ? item.blob.size : 0);
 
             if (usage.totalBytes + itemSize > MAX_BUFFER_BYTES) {
-                alert(`REC-Puffer voll (${usage.usedMB} MB / 250 MB belegt). Bitte lösche ältere Aufnahmen, um Platz zu schaffen.`);
+                const msgTpl = (typeof window.t === 'function')
+                    ? window.t('rec_buffer_full', 'REC buffer full ({used} MB / 250 MB used). Please delete older recordings to free space.')
+                    : 'REC buffer full ({used} MB / 250 MB used). Please delete older recordings to free space.';
+                alert(msgTpl.replace('{used}', usage.usedMB));
                 return null;
             }
 
@@ -152,7 +155,10 @@
         const usage = await window.getRecBufferUsage();
         document.querySelectorAll('.rec-buffer-pill').forEach(el => {
             el.textContent = `REC: ${usage.usedMB} / 250 MB`;
-            el.title = `${usage.count} Dateien im Puffer (${usage.percent}% belegt)`;
+            const tipTpl = (typeof window.t === 'function')
+                ? window.t('rec_buffer_files_used', '{count} files in buffer ({percent}% used)')
+                : '{count} files in buffer ({percent}% used)';
+            el.title = tipTpl.replace('{count}', usage.count).replace('{percent}', usage.percent);
         });
 
         const bufText = document.getElementById('rec-buffer-text');
@@ -163,6 +169,10 @@
     };
 
     window.addEventListener('DOMContentLoaded', () => {
+        window.updateRecBufferUI();
+    });
+
+    window.addEventListener('vir2ose-lang-changed', () => {
         window.updateRecBufferUI();
     });
 

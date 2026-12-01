@@ -7,10 +7,11 @@
 (function () {
     'use strict';
 
-    // ──────────────── Translations ────────────────
+    // ──────────────── Translations (DE / EN / PL / ES) ────────────────
     const translations = {
         'de': {
             'nav_studio': 'STUDIO & BEATCLOUD',
+            'nav_back_studio': '➔ ZURÜCK ZUM STUDIO',
             'nav_player': 'V-PLAYER',
             'nav_loops': 'LOOP LIBRARY',
             'nav_lyrics': 'LYRICS & NOTIZEN',
@@ -18,21 +19,189 @@
             'nav_about': 'ABOUT',
             'nav_portfolio': 'PORTFOLIO',
             'nav_contact': 'KONTAKT',
+            'nav_privacy': 'DATENSCHUTZ & IMPRESSUM',
             'header_studio': 'STUDIO HANNOVER',
+            'aria_menu': 'Menü öffnen',
+            'footer_copyright': '© Waldemar Krucinski 2026 | HOFA College Diploma & IHK Mediengestalter Bild & Ton',
+            'footer_privacy': 'Datenschutz & Impressum',
+
+            // Lyrics & Notepad
             'note_hint': 'Schreibe deine neuen Lyrics & Ideen...',
-            'note_btn_download': 'Als .txt Speichern',
+            'note_btn_download': 'Als .txt speichern',
             'lyrics_copy': 'Kopieren',
             'lyrics_save': 'Speichern',
-            'lyrics_save_pdf': 'Save (PDF)',
+            'lyrics_save_pdf': 'Speichern (PDF)',
             'lyrics_clear': 'Leeren',
-            'nav_privacy': 'DATENSCHUTZ',
+            'lyrics_status_saved': 'Gespeichert ✓',
+            'lyrics_status_copied': 'Kopiert ✓',
+            'lyrics_status_pdf': 'PDF gespeichert ✓',
+            'lyrics_status_cleared': 'Geleert ✓',
+            'lyrics_placeholder_studio': 'Schreibe deine Songtexte & Ideen direkt zum Beat...',
+            'lyrics_placeholder_player': 'Schreibe deine Songtexte & Ideen direkt beim Hören...',
+            'lyrics_placeholder_loops': 'Schreibe deine Songtexte & Ideen direkt zum Loop...',
+            'lyrics_alert_empty': 'Bitte schreibe zuerst einige Zeilen in dein Lyrics-Pad!',
+            'lyrics_confirm_clear': 'Möchtest du den gesamten Text wirklich leeren?',
+            'lyrics_tip_open': 'Lyrics-Notizblock aufklappen',
+            'lyrics_tip_close': 'Lyrics schließen',
+            'lyrics_tip_copy': 'In Zwischenablage kopieren',
+            'lyrics_tip_pdf': 'Als PDF speichern & herunterladen',
+            'lyrics_tip_clear': 'Text leeren',
+
+            // Rotate Overlay
+            'rotate_title': 'BEATCLOUD IM QUERFORMAT',
+            'rotate_desc': 'Für die vollen 16 Step-Pads, 10 Kanalzüge und das Master-Mischpult bitte das Gerät ins <strong>Querformat drehen</strong>.',
+            'rotate_dismiss': 'Trotzdem im Hochformat nutzen →',
+
+            // Sequencer & Recorder Tooltips & Modal
+            'tip_rew': 'An den Anfang springen (Rewind)',
+            'tip_ff': 'Raster leeren (Clear)',
+            'tip_rec': 'Aufnahme-Modus (REC)',
+            'tip_eq': '10-Band Graphic Equalizer einblenden',
+            'tip_mixer': '10-Kanal Mischpult einblenden',
+            'tip_fullscreen': 'Vollbild-Modus umschalten',
+            'tip_close_eq': 'Equalizer schließen',
+            'tip_close_mixer': 'Mixer schließen',
+            'tip_close': 'Schließen',
+            'tip_rec_vault': '250 MB Aufnahme-Puffer & Vault',
+            'tip_preview_track': 'Klicke zum Vorhören',
+            'tip_choose_sample': 'Sample wählen',
+            'tip_clear_track': 'Spur leeren',
+            'rec_modal_title': 'AUFNAHME SICHERN (V-REC)',
+            'rec_label_name': 'Titel / Name des Loops:',
+            'rec_label_format': 'Format-Auswahl (Studio & iOS Standard):',
+            'rec_fmt_wav_title': 'WAV (Studio Lossless 44.1 kHz)',
+            'rec_fmt_wav_desc': '16-Bit Studio-Master • 100% nativ auf iPad, iPhone & allen DAWs',
+            'rec_fmt_mp3_title': 'MP3 (Universal Kompakt)',
+            'rec_fmt_mp3_desc': 'Kompakte Dateigröße • Ideal für Streaming & mobilen Puffer',
+            'rec_vault_label': 'SPEICHER-PUFFER (250 MB VAULT)',
+            'rec_btn_save_vault': 'In Puffer & V-Player sichern',
+            'rec_btn_download': 'Auf Gerät laden',
+            'rec_btn_discard': 'Verwerfen',
+            'rec_tip_save': 'Im 250 MB Puffer speichern und direkt an den V-Player übergeben',
+            'rec_tip_download': 'Audiodatei direkt auf dieses Gerät herunterladen',
+            'rec_tip_discard': 'Aufnahme verwerfen',
+            'rec_toast_saved': 'Loop gesichert',
+            'rec_toast_open_player': 'Im V-Player anhören ▶',
+            'rec_toast_download': 'Download gestartet',
+            'rec_toast_discarded': 'Aufnahme verworfen.',
+            'rec_buffer_full': 'REC-Puffer voll ({used} MB / 250 MB belegt). Bitte lösche ältere Aufnahmen, um Platz zu schaffen.',
+            'rec_buffer_files_used': '{count} Dateien im Puffer ({percent}% belegt)',
+
+            // V-Player
+            'player_btn_files': '+ Dateien',
+            'player_btn_folder': '+ Ordner',
+            'player_no_track': 'KEIN TRACK GELADEN',
+            'player_drop_hint': 'Ziehe Audiodateien ins Fenster oder klicke auf <strong>+ Dateien</strong>',
+            'player_empty_title': 'Deine Playlist ist noch leer',
+            'player_empty_desc': 'Ziehe MP3, WAV, FLAC oder M4A Dateien hierher oder klicke auf „+ Dateien“',
+            'player_drop_title': 'AUDIODATEIEN HIER ABLEGEN',
+            'player_drop_sub': 'Dateien oder ganze Ordner werden sofort in die Playlist geladen',
+            'player_alert_invalid': 'Keine gültigen Audiodateien gefunden (MP3, WAV, FLAC, M4A).',
+            'player_confirm_clear': 'Möchtest du die Playlist wirklich leeren?',
+            'player_tip_files': 'Audiodateien öffnen',
+            'player_tip_folder': 'Musikordner importieren',
+            'player_tip_demo': 'vir2ose Studio Tracks laden',
+            'player_tip_clear': 'Playlist leeren',
+            'player_tip_scrub': 'Klicke zum Spulen',
+            'player_tip_mute': 'Stummschalten',
+            'player_tip_volume': 'Lautstärke',
+            'player_tip_shuffle': 'Zufallswiedergabe (Shuffle)',
+            'player_tip_prev': 'Vorheriger Track',
+            'player_tip_play': 'Wiedergabe / Pause (Leertaste)',
+            'player_tip_next': 'Nächster Track',
+            'player_tip_repeat': 'Wiederholen',
+            'player_tip_remove': 'Aus Playlist entfernen',
+            'player_repeat_off': 'Wiederholen: Aus',
+            'player_repeat_all': 'Wiederholen: Alle',
+            'player_repeat_one': 'Wiederholen: Einzelsong',
+
+            // Loop Library
+            'loops_title': 'LOOP LIBRARY',
+            'loops_subtitle': 'Exklusive lizenzfreie Studio-Loops & Beat-Vorlagen von VIR2OSE (44.1 kHz Studio WAV).',
+            'loops_tip_play': 'Vorhören (Loop)',
+            'loops_tip_vplayer': 'Im V-Player öffnen',
+            'loops_tip_download': 'WAV herunterladen',
+
+            // Portfolio
+            'port_title': 'SOUND PORTFOLIO',
+            'port_subtitle': 'Entdecke exklusive Sound-Samples und Produktionen von VIR2OSE.',
+
+            // About
+            'about_title': 'ÜBER MICH',
+            'about_intro': 'Herzlich willkommen! Mein Name ist Waldemar Krucinski. Mein professionelles Schaffen ruht auf drei wesentlichen Säulen, die kreatives Handwerk, staatlich geprüfte Expertise und technologischen Pioniergeist vereinen: Musikproduktion, Mediengestaltung und Netzwerk-Systeme.',
+            'about_col1_title': '1. Musik: Staatlich geprüfte Produktion',
+            'about_col1_text': 'Musik ist für mich ein ganzheitlicher Prozess auf höchstem technischem Niveau. Als staatlich geprüfter Musikproduzent (HOFA College Diploma) verfüge ich über tiefgreifendes Fachwissen in der gesamten Produktionskette. Mein Fokus liegt auf erstklassigem Sound und strukturierter Umsetzung – von der ersten Vision bis zum finalen Master.',
+            'about_col1_exp_title': 'Expertise:',
+            'about_col1_exp_text': 'Projektplanung, Songwriting, Sounddesign, Recording, Editing, Drum-Programming, Mixing und Mastering.',
+            'about_col1_cert_title': 'Nachweis:',
+            'about_col1_cert_text': 'Staatlich anerkanntes HOFA Diploma und Zertifizierungen.',
+            'about_col2_title': '2. Mediengestaltung: Professionelles Bild & Ton',
+            'about_col2_text': 'In der visuellen Welt verbinde ich kreatives Storytelling mit handwerklicher Präzision. Als IHK-geprüfter Mediengestalter Bild und Ton beherrsche ich die technischen und gestalterischen Standards der Medienbranche für alle Phasen der Postproduktion.',
+            'about_col2_skill_title': 'Skills:',
+            'about_col2_skill_text': 'Kamera-Set-Planning, High-End-Schnitt (DaVinci Resolve Studio, Avid, FCP), Animation, Synchronisation und komplette Filmproduktionen.',
+            'about_col3_title': '3. Netzwerk & IT: Innovation & Zukunft',
+            'about_col3_text': 'Die dritte Säule bildet meine Leidenschaft für Netzwerk-Kunst, moderne Web Audio Programmierung und KI-gestützte Entwicklung. Als ambitionierter Early Adopter faszinieren mich die Schnittstellen zwischen digitaler Infrastruktur und Audio-Engineering.',
+            'about_claim': '<strong>Mein Anspruch:</strong> Ob Akustik, Bild oder digitale Vernetzung – ich stehe für Projekte, die durch fundiertes Know-how, zweifach staatlich anerkannte Qualität und den Mut zu neuen Technologien überzeugen.',
+
+            // Services
+            'services_title': 'SERVICES',
+            'services_intro': 'Durch meine Doppel-Qualifikation als IHK-Mediengestalter und staatlich geprüfter Musikproduzent garantiere ich dir einen Workflow, der Kreativität mit technischer Perfektion vereint. Jedes Projekt wird individuell betreut und erhält das passende Finishing.',
+            'srv_card1_title': 'Das „Studio-Experience“ Special',
+            'srv_card1_desc': 'Du hast dir einen Beat oder ein Playback generiert und suchst jetzt nach dem entscheidenden Qualitätssprung? Komm direkt zu mir ins Studio.',
+            'srv_card1_item1': '<strong>Vocal-Recording:</strong> Nimm deine Stimme in professioneller Akustik-Umgebung auf.',
+            'srv_card1_item2': '<strong>Full-Service-Production:</strong> Ich übernehme das komplette Handwerk – von präzisem Editing über kreatives Mixing bis zum finalen, druckvollen Mastering.',
+            'srv_card1_item3': '<strong>Das Ergebnis:</strong> Ein fertiger Song oder Soundtrack, der radiotauglich ist und professionellen Standards entspricht.',
+            'srv_card1_footer': 'Egal ob aus der Region oder mit Anreise – buche deinen persönlichen Session-Tag und veredle dein Projekt.',
+            'srv_card2_title': 'Musikproduktion & Engineering',
+            'srv_card2_desc': 'Als staatlich geprüfter Musikproduzent begleite ich dein Projekt mit technischer Exzellenz:',
+            'srv_card2_item1': '<strong>Recording & Editing:</strong> Saubere Aufnahmen und perfektes Timing für jedes Instrument.',
+            'srv_card2_item2': '<strong>Drum-Programming:</strong> Individuelle und druckvolle Beats, die deinem Track das nötige Fundament geben.',
+            'srv_card2_item3': '<strong>Mixing & Mastering:</strong> Ein transparenter, balancierter Mix und ein finales Mastering, das auf allen Endgeräten überzeugt.',
+            'srv_card3_title': 'Sounddesign für Film & Video',
+            'srv_card3_desc': 'Verleihe deinem visuellen Content die passende akustische Tiefe:',
+            'srv_card3_item1': '<strong>Film-Sounddesign:</strong> Maßgeschneiderte Sound-Landschaften und Atmosphären für Filmstreifen oder Werbevideos.',
+            'srv_card3_item2': '<strong>Synchronisation:</strong> Präzise Anpassung von Ton und Bild für eine immersive Wirkung.',
+            'srv_card4_title': 'Podcasting & Voiceover',
+            'srv_card4_desc': 'Professioneller Sound für deine Botschaft:',
+            'srv_card4_item1': '<strong>Audio-Postproduktion:</strong> Ich sorge für klare Stimmen, entferne Störgeräusche und optimiere den Flow deiner Podcast-Episoden.',
+
+            // Contact
+            'contact_title': 'KONTAKT',
+            'contact_intro': 'Lass uns gemeinsam dein nächstes Audio-Projekt verwirklichen. Schreibe mir eine Nachricht oder buche direkt eine Session im Studio.',
+            'contact_info_title': 'DIREKTER KONTAKT',
+            'contact_info_desc': 'Ich freue mich über jede Anfrage und melde mich zeitnah zurück.',
+            'contact_info_response_time': 'In der Regel innerhalb von 24 Stunden.',
+            'contact_info_hours': 'Termine im Studio nach Vereinbarung',
+            'contact_form_title': 'NACHRICHT SENDEN',
+            'contact_label_name': 'NAME',
+            'contact_ph_name': 'Dein Name...',
+            'contact_label_email': 'E-MAIL',
+            'contact_ph_email': 'deine@email.de...',
+            'contact_label_subject': 'BETREFF',
+            'contact_opt_prod': 'Musikproduktion / Beatmaking',
+            'contact_opt_mix': 'Mixing & Mastering',
+            'contact_opt_video': 'Video Sounddesign',
+            'contact_opt_other': 'Sonstige Anfrage',
+            'contact_label_msg': 'NACHRICHT',
+            'contact_ph_msg': 'Beschreibe kurz dein Projekt...',
+            'contact_btn_send': 'NACHRICHT SENDEN',
+            'contact_privacy_note': 'Mit dem Absenden erklärst du dich mit unserer <a href="privacy.html" style="color: var(--gold); text-decoration: underline;">Datenschutzerklärung</a> einverstanden.',
+            'contact_del_title': '🔐 DATENSCHUTZ & DATENANFRAGE',
+            'contact_del_desc': 'Hast du Fragen zu deinen Daten oder möchtest eine Löschanfrage stellen? Schreibe uns einfach über dieses Formular oder direkt an <a href="mailto:studio@waldemar-krucinski.com" style="color: var(--gold); text-decoration: underline;">studio@waldemar-krucinski.com</a>. Wir bearbeiten deine Anfrage umgehend.',
+
+            // Landing & Store Notice
             'hero_cta_studio': 'LIVE STUDIO IM WEB STARTEN',
             'hero_cta_loops': 'LOOP LIBRARY ENTDECKEN',
             'store_badge_coming_soon': 'OFFIZIELLER RELEASE IN KÜRZE',
             'store_pwa_title': 'Bereits jetzt voll einsatzbereit:',
             'store_pwa_desc': 'Nutze die V-Beatmaker Web Studio PWA direkt im mobilen Browser oder installiere sie als Homescreen-App!',
             'store_btn_seq': 'Zum Web Sequencer',
-            'store_btn_close': 'Verstanden',
+            'store_btn_close': 'Schließen',
+            'store_modal_desc': 'Die native Studio-App <strong class="gold-target">MOBILE STUDIO BEATMAKER</strong> für <strong id="store-notice-target" class="gold-target">Store</strong> bietet dir volle mobile Produktionspower.',
+            'store_feat1': '<strong>16-Step Matrix:</strong> Drums, Synths & Bassline-Sequencer mit Echtzeit-Step-Programmierung',
+            'store_feat2': '<strong>Studio Hardware Rack:</strong> 10-Kanal Master Mixer & 10-Band Graphic Equalizer',
+            'store_feat3': '<strong>High-End Audio Engine:</strong> 16-Bit / 44.1 kHz Studio-Master WAV & MP3 Export',
+            'store_feat4': '<strong>Sounddesign & Produktion:</strong> Waldemar Krucinski (HOFA Diploma & IHK Mediengestalter)',
             'feat_header_tag': 'NATIVE MOBILE ARCHITECTURE',
             'feat_header_title': 'HIGH-END AUDIO POWERHOUSE IM HOSENTASCHENFORMAT',
             'feat_header_subtitle': 'Entwickelt aus 26 Jahren Studio-Expertise. 100% autark, latenzfrei und für präzise Touch-Bedienung auf Smartphones & Tablets optimiert.',
@@ -98,6 +267,7 @@
         },
         'en': {
             'nav_studio': 'STUDIO & BEATCLOUD',
+            'nav_back_studio': '➔ BACK TO STUDIO',
             'nav_player': 'V-PLAYER',
             'nav_loops': 'LOOP LIBRARY',
             'nav_lyrics': 'LYRICS & NOTES',
@@ -105,21 +275,189 @@
             'nav_about': 'ABOUT',
             'nav_portfolio': 'PORTFOLIO',
             'nav_contact': 'CONTACT',
+            'nav_privacy': 'PRIVACY & LEGAL',
             'header_studio': 'STUDIO HANNOVER',
-            'note_hint': 'Write your new lyrics & concepts...',
+            'aria_menu': 'Open menu',
+            'footer_copyright': '© Waldemar Krucinski 2026 | HOFA College Diploma & Certified Audio/Video Media Designer',
+            'footer_privacy': 'Privacy & Legal',
+
+            // Lyrics & Notepad
+            'note_hint': 'Write your new lyrics & ideas...',
             'note_btn_download': 'Save as .txt',
             'lyrics_copy': 'Copy',
             'lyrics_save': 'Save',
             'lyrics_save_pdf': 'Save (PDF)',
             'lyrics_clear': 'Clear',
-            'nav_privacy': 'PRIVACY & LEGAL',
+            'lyrics_status_saved': 'Saved ✓',
+            'lyrics_status_copied': 'Copied ✓',
+            'lyrics_status_pdf': 'PDF saved ✓',
+            'lyrics_status_cleared': 'Cleared ✓',
+            'lyrics_placeholder_studio': 'Write your song lyrics & ideas directly to the beat...',
+            'lyrics_placeholder_player': 'Write your song lyrics & ideas while listening...',
+            'lyrics_placeholder_loops': 'Write your song lyrics & ideas directly to this loop...',
+            'lyrics_alert_empty': 'Please write a few lines in your lyrics pad first!',
+            'lyrics_confirm_clear': 'Do you really want to clear all text?',
+            'lyrics_tip_open': 'Open lyrics notepad',
+            'lyrics_tip_close': 'Close lyrics',
+            'lyrics_tip_copy': 'Copy to clipboard',
+            'lyrics_tip_pdf': 'Save & download as PDF',
+            'lyrics_tip_clear': 'Clear text',
+
+            // Rotate Overlay
+            'rotate_title': 'BEATCLOUD IN LANDSCAPE',
+            'rotate_desc': 'For all 16 step pads, 10 mixer channels, and the master console, please rotate your device to <strong>landscape mode</strong>.',
+            'rotate_dismiss': 'Continue in portrait mode →',
+
+            // Sequencer & Recorder Tooltips & Modal
+            'tip_rew': 'Jump to start (Rewind)',
+            'tip_ff': 'Clear pattern grid',
+            'tip_rec': 'Recording mode (REC)',
+            'tip_eq': 'Toggle 10-Band Graphic Equalizer',
+            'tip_mixer': 'Toggle 10-Channel Mixer',
+            'tip_fullscreen': 'Toggle fullscreen mode',
+            'tip_close_eq': 'Close Equalizer',
+            'tip_close_mixer': 'Close Mixer',
+            'tip_close': 'Close',
+            'tip_rec_vault': '250 MB Recording Buffer & Vault',
+            'tip_preview_track': 'Tap to preview sound',
+            'tip_choose_sample': 'Choose sample kit',
+            'tip_clear_track': 'Clear track',
+            'rec_modal_title': 'SAVE RECORDING (V-REC)',
+            'rec_label_name': 'Loop Title / Name:',
+            'rec_label_format': 'Audio Format (Studio & iOS Standard):',
+            'rec_fmt_wav_title': 'WAV (Studio Lossless 44.1 kHz)',
+            'rec_fmt_wav_desc': '16-Bit Studio Master • 100% native on iPad, iPhone & all DAWs',
+            'rec_fmt_mp3_title': 'MP3 (Universal Compact)',
+            'rec_fmt_mp3_desc': 'Compact file size • Ideal for sharing & mobile storage',
+            'rec_vault_label': 'STORAGE BUFFER (250 MB VAULT)',
+            'rec_btn_save_vault': 'Save to Vault & V-Player',
+            'rec_btn_download': 'Save to Device',
+            'rec_btn_discard': 'Discard',
+            'rec_tip_save': 'Save to the 250 MB buffer and open directly in V-Player',
+            'rec_tip_download': 'Download audio file directly to this device',
+            'rec_tip_discard': 'Discard recording',
+            'rec_toast_saved': 'Loop saved',
+            'rec_toast_open_player': 'Listen in V-Player ▶',
+            'rec_toast_download': 'Download started',
+            'rec_toast_discarded': 'Recording discarded.',
+            'rec_buffer_full': 'REC buffer full ({used} MB / 250 MB used). Please delete older recordings to free space.',
+            'rec_buffer_files_used': '{count} files in buffer ({percent}% used)',
+
+            // V-Player
+            'player_btn_files': '+ Files',
+            'player_btn_folder': '+ Folder',
+            'player_no_track': 'NO TRACK LOADED',
+            'player_drop_hint': 'Drop audio files here or tap <strong>+ Files</strong>',
+            'player_empty_title': 'Your playlist is still empty',
+            'player_empty_desc': 'Drop MP3, WAV, FLAC, or M4A files here or tap "+ Files"',
+            'player_drop_title': 'DROP AUDIO FILES HERE',
+            'player_drop_sub': 'Files or entire folders will be added to the playlist immediately',
+            'player_alert_invalid': 'No valid audio files found (MP3, WAV, FLAC, M4A).',
+            'player_confirm_clear': 'Do you really want to clear the playlist?',
+            'player_tip_files': 'Open audio files',
+            'player_tip_folder': 'Import music folder',
+            'player_tip_demo': 'Load vir2ose Studio Demo Tracks',
+            'player_tip_clear': 'Clear playlist',
+            'player_tip_scrub': 'Tap to seek',
+            'player_tip_mute': 'Mute / Unmute',
+            'player_tip_volume': 'Volume',
+            'player_tip_shuffle': 'Shuffle playback',
+            'player_tip_prev': 'Previous track',
+            'player_tip_play': 'Play / Pause (Space)',
+            'player_tip_next': 'Next track',
+            'player_tip_repeat': 'Repeat',
+            'player_tip_remove': 'Remove from playlist',
+            'player_repeat_off': 'Repeat: Off',
+            'player_repeat_all': 'Repeat: All',
+            'player_repeat_one': 'Repeat: One Track',
+
+            // Loop Library
+            'loops_title': 'LOOP LIBRARY',
+            'loops_subtitle': 'Exclusive royalty-free studio loops & beat templates by VIR2OSE (44.1 kHz Studio WAV).',
+            'loops_tip_play': 'Preview (Loop)',
+            'loops_tip_vplayer': 'Open in V-Player',
+            'loops_tip_download': 'Download WAV',
+
+            // Portfolio
+            'port_title': 'SOUND PORTFOLIO',
+            'port_subtitle': 'Discover exclusive sound samples and productions by VIR2OSE.',
+
+            // About
+            'about_title': 'ABOUT ME',
+            'about_intro': 'Welcome! My name is Waldemar Krucinski. My professional work rests on three core pillars uniting creative craftsmanship, certified expertise, and technological innovation: Music Production, Media Design, and Network Systems.',
+            'about_col1_title': '1. Music: Certified Studio Production',
+            'about_col1_text': 'For me, music is a holistic process at the highest technical level. As a certified music producer (HOFA College Diploma), I bring deep expertise across the entire production chain. My focus is pristine sound quality and structured execution — from first sketch to final master.',
+            'about_col1_exp_title': 'Expertise:',
+            'about_col1_exp_text': 'Project planning, songwriting, sound design, recording, editing, drum programming, mixing, and mastering.',
+            'about_col1_cert_title': 'Credentials:',
+            'about_col1_cert_text': 'State-recognized HOFA Diploma and professional audio certifications.',
+            'about_col2_title': '2. Media Design: Professional Video & Audio',
+            'about_col2_text': 'In the visual world, I combine creative storytelling with technical precision. As an IHK-certified Audio & Video Media Designer, I master industry standards across all stages of post-production.',
+            'about_col2_skill_title': 'Skills:',
+            'about_col2_skill_text': 'Camera set planning, high-end editing (DaVinci Resolve Studio, Avid, FCP), animation, audio sync, and full film production.',
+            'about_col3_title': '3. Network & IT: Innovation & Future Tech',
+            'about_col3_text': 'The third pillar is my passion for network systems, modern Web Audio engineering, and AI-assisted development. As a dedicated early adopter, I build bridges between digital architecture and pro audio engineering.',
+            'about_claim': '<strong>My Standard:</strong> Whether acoustics, visuals, or digital systems — I stand for projects driven by solid know-how, dual-certified quality, and bold modern technology.',
+
+            // Services
+            'services_title': 'SERVICES',
+            'services_intro': 'With my dual qualification as an IHK-certified Media Designer and state-certified Music Producer, I deliver a workflow that unites creativity with technical perfection. Every project receives tailored care and studio-grade finishing.',
+            'srv_card1_title': 'The "Studio Experience" Special',
+            'srv_card1_desc': 'You created a beat or playback and want the decisive leap in sonic quality? Visit me directly in the studio.',
+            'srv_card1_item1': '<strong>Vocal Recording:</strong> Capture your voice in a professionally treated acoustic room.',
+            'srv_card1_item2': '<strong>Full-Service Production:</strong> I handle the complete craft — from tight editing and creative mixing to punchy final mastering.',
+            'srv_card1_item3': '<strong>The Result:</strong> A release-ready song or soundtrack meeting broadcast and streaming standards.',
+            'srv_card1_footer': 'Whether local or traveling — book your dedicated session day and elevate your track.',
+            'srv_card2_title': 'Music Production & Engineering',
+            'srv_card2_desc': 'As a certified music producer, I guide your project with technical excellence:',
+            'srv_card2_item1': '<strong>Recording & Editing:</strong> Clean takes and sample-accurate timing for every instrument.',
+            'srv_card2_item2': '<strong>Drum Programming:</strong> Custom, hard-hitting grooves that give your track a solid foundation.',
+            'srv_card2_item3': '<strong>Mixing & Mastering:</strong> Transparent, balanced mixes and final mastering that translates on every playback system.',
+            'srv_card3_title': 'Sound Design for Film & Video',
+            'srv_card3_desc': 'Give your visual content compelling acoustic depth:',
+            'srv_card3_item1': '<strong>Film Sound Design:</strong> Custom soundscapes and atmospheres for cinema, trailers, and commercial videos.',
+            'srv_card3_item2': '<strong>Synchronization:</strong> Frame-accurate sound-to-picture alignment for immersive impact.',
+            'srv_card4_title': 'Podcasting & Voiceover',
+            'srv_card4_desc': 'Broadcast-ready sound for your message:',
+            'srv_card4_item1': '<strong>Audio Post-Production:</strong> Crystal-clear vocals, noise reduction, and polished flow for your podcast episodes.',
+
+            // Contact
+            'contact_title': 'CONTACT',
+            'contact_intro': 'Let us bring your next audio project to life together. Send me a message or book a studio session directly.',
+            'contact_info_title': 'DIRECT CONTACT',
+            'contact_info_desc': 'I welcome every inquiry and will get back to you promptly.',
+            'contact_info_response_time': 'Usually within 24 hours.',
+            'contact_info_hours': 'Studio appointments by arrangement',
+            'contact_form_title': 'SEND A MESSAGE',
+            'contact_label_name': 'NAME',
+            'contact_ph_name': 'Your name...',
+            'contact_label_email': 'EMAIL',
+            'contact_ph_email': 'your@email.com...',
+            'contact_label_subject': 'SUBJECT',
+            'contact_opt_prod': 'Music Production / Beatmaking',
+            'contact_opt_mix': 'Mixing & Mastering',
+            'contact_opt_video': 'Video Sound Design',
+            'contact_opt_other': 'General Inquiry',
+            'contact_label_msg': 'MESSAGE',
+            'contact_ph_msg': 'Briefly describe your project...',
+            'contact_btn_send': 'SEND MESSAGE',
+            'contact_privacy_note': 'By submitting, you agree to our <a href="privacy.html" style="color: var(--gold); text-decoration: underline;">Privacy Policy</a>.',
+            'contact_del_title': '🔐 PRIVACY & DATA REQUESTS',
+            'contact_del_desc': 'Have questions about your privacy or want to submit a data request? Simply send us a message using this form or email <a href="mailto:studio@waldemar-krucinski.com" style="color: var(--gold); text-decoration: underline;">studio@waldemar-krucinski.com</a>. We process all requests promptly.',
+
+            // Landing & Store Notice
             'hero_cta_studio': 'LAUNCH WEB STUDIO',
             'hero_cta_loops': 'EXPLORE LOOP LIBRARY',
             'store_badge_coming_soon': 'OFFICIAL RELEASE COMING SOON',
             'store_pwa_title': 'Already fully operational:',
             'store_pwa_desc': 'Use the V-Beatmaker Web Studio PWA directly in your mobile browser or install it as a homescreen app!',
             'store_btn_seq': 'Go to Web Sequencer',
-            'store_btn_close': 'Got it',
+            'store_btn_close': 'Close',
+            'store_modal_desc': 'The native studio app <strong class="gold-target">MOBILE STUDIO BEATMAKER</strong> for <strong id="store-notice-target" class="gold-target">Store</strong> gives you complete mobile production power.',
+            'store_feat1': '<strong>16-Step Matrix:</strong> Drums, synths & bassline sequencer with real-time step programming',
+            'store_feat2': '<strong>Studio Hardware Rack:</strong> 10-channel master mixer & 10-band graphic equalizer',
+            'store_feat3': '<strong>High-End Audio Engine:</strong> 16-Bit / 44.1 kHz studio master WAV & MP3 export',
+            'store_feat4': '<strong>Sound Design & Production:</strong> Waldemar Krucinski (HOFA Diploma & IHK Media Designer)',
             'feat_header_tag': 'NATIVE MOBILE ARCHITECTURE',
             'feat_header_title': 'HIGH-END AUDIO POWERHOUSE IN YOUR POCKET',
             'feat_header_subtitle': 'Engineered from 26 years of studio expertise. 100% self-contained, zero latency, optimized for tactile touch workflows on phones & tablets.',
@@ -185,28 +523,197 @@
         },
         'pl': {
             'nav_studio': 'STUDIO & BEATCLOUD',
+            'nav_back_studio': '➔ POWRÓT DO STUDIA',
             'nav_player': 'V-PLAYER',
             'nav_loops': 'BIBLIOTEKA PĘTLI',
             'nav_lyrics': 'TEKSTY I NOTATKI',
             'nav_services': 'USŁUGI',
-            'nav_about': 'O NAS',
+            'nav_about': 'O MNIE',
             'nav_portfolio': 'PORTFOLIO',
             'nav_contact': 'KONTAKT',
+            'nav_privacy': 'POLITYKA PRYWATNOŚCI',
             'header_studio': 'STUDIO HANNOVER',
+            'aria_menu': 'Otwórz menu',
+            'footer_copyright': '© Waldemar Krucinski 2026 | Dyplom HOFA College i Certyfikowany Realizator Audio/Wideo IHK',
+            'footer_privacy': 'Polityka prywatności i dane prawne',
+
+            // Lyrics & Notepad
             'note_hint': 'Napisz swój tekst lub pomysł...',
             'note_btn_download': 'Zapisz jako .txt',
             'lyrics_copy': 'Kopiuj',
             'lyrics_save': 'Zapisz',
             'lyrics_save_pdf': 'Zapisz (PDF)',
             'lyrics_clear': 'Wyczyść',
-            'nav_privacy': 'POLITYKA PRYWATNOŚCI',
+            'lyrics_status_saved': 'Zapisano ✓',
+            'lyrics_status_copied': 'Skopiowano ✓',
+            'lyrics_status_pdf': 'Zapisano PDF ✓',
+            'lyrics_status_cleared': 'Wyczyszczono ✓',
+            'lyrics_placeholder_studio': 'Napisz tekst piosenki i pomysły prosto do bitu...',
+            'lyrics_placeholder_player': 'Napisz tekst piosenki i pomysły podczas odsłuchu...',
+            'lyrics_placeholder_loops': 'Napisz tekst piosenki i pomysły do tej pętli...',
+            'lyrics_alert_empty': 'Najpierw wpisz kilka linijek w notatniku tekstów!',
+            'lyrics_confirm_clear': 'Czy na pewno chcesz wyczyścić cały tekst?',
+            'lyrics_tip_open': 'Otwórz notatnik tekstów',
+            'lyrics_tip_close': 'Zamknij teksty',
+            'lyrics_tip_copy': 'Kopiuj do schowka',
+            'lyrics_tip_pdf': 'Zapisz i pobierz jako PDF',
+            'lyrics_tip_clear': 'Wyczyść tekst',
+
+            // Rotate Overlay
+            'rotate_title': 'BEATCLOUD W TRYBIE POZIOMYM',
+            'rotate_desc': 'Aby uzyskać pełny dostęp do 16 padów, 10 kanałów i miksera master, obróć urządzenie do <strong>trybu poziomego</strong>.',
+            'rotate_dismiss': 'Korzystaj mimo to w pionie →',
+
+            // Sequencer & Recorder Tooltips & Modal
+            'tip_rew': 'Przewiń na początek (Rewind)',
+            'tip_ff': 'Wyczyść siatkę kroków',
+            'tip_rec': 'Tryb nagrywania (REC)',
+            'tip_eq': 'Pokaż 10-pasmowy korektor graficzny',
+            'tip_mixer': 'Pokaż 10-kanałowy mikser',
+            'tip_fullscreen': 'Przełącz tryb pełnoekranowy',
+            'tip_close_eq': 'Zamknij korektor',
+            'tip_close_mixer': 'Zamknij mikser',
+            'tip_close': 'Zamknij',
+            'tip_rec_vault': 'Bufor nagrań 250 MB i skarbiec',
+            'tip_preview_track': 'Kliknij, aby odsłuchać próbkę',
+            'tip_choose_sample': 'Wybierz zestaw brzmień',
+            'tip_clear_track': 'Wyczyść ścieżkę',
+            'rec_modal_title': 'ZAPISZ NAGRANIE (V-REC)',
+            'rec_label_name': 'Tytuł / nazwa pętli:',
+            'rec_label_format': 'Wybór formatu (Standard studyjny i iOS):',
+            'rec_fmt_wav_title': 'WAV (Bezstratny Studyjny 44.1 kHz)',
+            'rec_fmt_wav_desc': '16-bitowy master studyjny • 100% natywnie na iPadzie, iPhonie i w każdym DAW',
+            'rec_fmt_mp3_title': 'MP3 (Uniwersalny Kompaktowy)',
+            'rec_fmt_mp3_desc': 'Mały rozmiar pliku • Idealny do udostępniania i mobilnego bufora',
+            'rec_vault_label': 'BUFOR PAMIĘCI (250 MB VAULT)',
+            'rec_btn_save_vault': 'Zapisz w buforze i V-Playerze',
+            'rec_btn_download': 'Pobierz na urządzenie',
+            'rec_btn_discard': 'Odrzuć',
+            'rec_tip_save': 'Zapisz w buforze 250 MB i otwórz bezpośrednio w V-Playerze',
+            'rec_tip_download': 'Pobierz plik audio bezpośrednio na to urządzenie',
+            'rec_tip_discard': 'Odrzuć nagranie',
+            'rec_toast_saved': 'Zapisano pętlę',
+            'rec_toast_open_player': 'Odsłuchaj w V-Playerze ▶',
+            'rec_toast_download': 'Rozpoczęto pobieranie',
+            'rec_toast_discarded': 'Nagranie odrzucone.',
+            'rec_buffer_full': 'Bufor REC pełny ({used} MB / 250 MB zajęte). Usuń starsze nagrania, aby zwolnić miejsce.',
+            'rec_buffer_files_used': '{count} plików w buforze ({percent}% zajęte)',
+
+            // V-Player
+            'player_btn_files': '+ Pliki',
+            'player_btn_folder': '+ Folder',
+            'player_no_track': 'BRAK ZAŁADOWANEGO UTWORU',
+            'player_drop_hint': 'Przeciągnij pliki audio tutaj lub kliknij <strong>+ Pliki</strong>',
+            'player_empty_title': 'Twoja playlista jest jeszcze pusta',
+            'player_empty_desc': 'Przeciągnij pliki MP3, WAV, FLAC lub M4A tutaj albo kliknij „+ Pliki”',
+            'player_drop_title': 'UPUŚĆ PLIKI AUDIO TUTAJ',
+            'player_drop_sub': 'Pliki lub całe foldery zostaną natychmiast dodane do playlisty',
+            'player_alert_invalid': 'Nie znaleziono prawidłowych plików audio (MP3, WAV, FLAC, M4A).',
+            'player_confirm_clear': 'Czy na pewno chcesz wyczyścić playlistę?',
+            'player_tip_files': 'Otwórz pliki audio',
+            'player_tip_folder': 'Importuj folder z muzyką',
+            'player_tip_demo': 'Załaduj utwory demo vir2ose Studio',
+            'player_tip_clear': 'Wyczyść playlistę',
+            'player_tip_scrub': 'Kliknij, aby przewinąć',
+            'player_tip_mute': 'Wycisz / Włącz dźwięk',
+            'player_tip_volume': 'Głośność',
+            'player_tip_shuffle': 'Odtwarzanie losowe (Shuffle)',
+            'player_tip_prev': 'Poprzedni utwór',
+            'player_tip_play': 'Odtwórz / Pauza (Spacja)',
+            'player_tip_next': 'Następny utwór',
+            'player_tip_repeat': 'Powtarzanie',
+            'player_tip_remove': 'Usuń z playlisty',
+            'player_repeat_off': 'Powtarzanie: Wył.',
+            'player_repeat_all': 'Powtarzanie: Wszystkie',
+            'player_repeat_one': 'Powtarzanie: Jeden utwór',
+
+            // Loop Library
+            'loops_title': 'BIBLIOTEKA PĘTLI',
+            'loops_subtitle': 'Ekskluzywne, wolne od tantiem pętle studyjne i szablony bitów od VIR2OSE (44.1 kHz Studio WAV).',
+            'loops_tip_play': 'Odsłuchaj (Pętla)',
+            'loops_tip_vplayer': 'Otwórz w V-Playerze',
+            'loops_tip_download': 'Pobierz WAV',
+
+            // Portfolio
+            'port_title': 'PORTFOLIO BRZMIEŃ',
+            'port_subtitle': 'Odkryj ekskluzywne sample dźwiękowe i produkcje od VIR2OSE.',
+
+            // About
+            'about_title': 'O MNIE',
+            'about_intro': 'Serdecznie witam! Nazywam się Waldemar Kruciński. Moja praca zawodowa opiera się na trzech filarach łączących rzemiosło twórcze, dyplomowaną wiedzę oraz innowacyjność technologiczną: produkcji muzycznej, realizacji mediów oraz systemach sieciowych.',
+            'about_col1_title': '1. Muzyka: Certyfikowana produkcja studyjna',
+            'about_col1_text': 'Muzyka to dla mnie kompleksowy proces na najwyższym poziomie technicznym. Jako dyplomowany producent muzyczny (HOFA College Diploma) posiadam szeroką wiedzę obejmującą cały łańcuch produkcji — od pierwszego pomysłu po finalny master.',
+            'about_col1_exp_title': 'Specjalizacja:',
+            'about_col1_exp_text': 'Planowanie projektów, songwriting, sound design, nagrania, edycja, programowanie perkusji, miks i mastering.',
+            'about_col1_cert_title': 'Certyfikaty:',
+            'about_col1_cert_text': 'Państwowo uznany dyplom HOFA Diploma oraz certyfikacje audio.',
+            'about_col2_title': '2. Media: Profesjonalny obraz i dźwięk',
+            'about_col2_text': 'W świecie wizualnym łączę kreatywny storytelling z precyzją rzemiosła. Jako certyfikowany przez IHK realizator obrazu i dźwięku znam standardy techniczne na każdym etapie postprodukcji.',
+            'about_col2_skill_title': 'Umiejętności:',
+            'about_col2_skill_text': 'Planowanie ujęć, montaż high-end (DaVinci Resolve Studio, Avid, FCP), animacja, synchronizacja oraz pełna produkcja filmowa.',
+            'about_col3_title': '3. Sieci i IT: Innowacja i przyszłość',
+            'about_col3_text': 'Trzecim filarem jest moja pasja do systemów sieciowych, nowoczesnego programowania Web Audio i rozwiązań opartych na AI. Tworzę pomost między cyfrową infrastrukturą a profesjonalną inżynierią dźwięku.',
+            'about_claim': '<strong>Moje motto:</strong> Niezależnie od tego, czy chodzi o akustykę, obraz czy cyfrowe rozwiązania — stawiam na solidną wiedzę, podwójnie certyfikowaną jakość i odwagę w sięganiu po nowe technologie.',
+
+            // Services
+            'services_title': 'USŁUGI',
+            'services_intro': 'Dzięki podwójnym kwalifikacjom jako realizator obrazu i dźwięku IHK oraz dyplomowany producent muzyczny gwarantuję proces pracy łączący kreatywność z techniczną perfekcją. Każdy projekt traktuję indywidualnie.',
+            'srv_card1_title': 'Pakiet specjalny „Studio Experience”',
+            'srv_card1_desc': 'Stworzyłeś własny bit lub podkład i szukasz decydującego skoku jakości? Zapraszam bezpośrednio do mojego studia.',
+            'srv_card1_item1': '<strong>Nagrywanie wokalu:</strong> Nagraj swój głos w profesjonalnie zaadaptowanym akustycznie pomieszczeniu.',
+            'srv_card1_item2': '<strong>Produkcja Full-Service:</strong> Zajmuję się całym rzemiosłem — od precyzyjnej edycji i kreatywnego miksu po mocny finalny mastering.',
+            'srv_card1_item3': '<strong>Efekt:</strong> Gotowy utwór lub ścieżka dźwiękowa spełniająca najwyższe standardy radiowe i streamingowe.',
+            'srv_card1_footer': 'Niezależnie od tego, skąd przyjeżdżasz — zarezerwuj swój dzień sesyjny i dopracuj swój projekt.',
+            'srv_card2_title': 'Produkcja muzyczna i inżynieria dźwięku',
+            'srv_card2_desc': 'Jako dyplomowany producent muzyczny wspieram Twój projekt z techniczną precyzją:',
+            'srv_card2_item1': '<strong>Nagrania i edycja:</strong> Czyste rejestracje i idealny timing dla każdego instrumentu.',
+            'srv_card2_item2': '<strong>Programowanie perkusji:</strong> Indywidualne, dynamiczne bity budujące solidny fundament utworu.',
+            'srv_card2_item3': '<strong>Miks i mastering:</strong> Przejrzysty, zbalansowany miks oraz mastering brzmiący świetnie na każdym sprzęcie.',
+            'srv_card3_title': 'Sound design dla filmu i wideo',
+            'srv_card3_desc': 'Nadaj swoim materiałom wideo odpowiednią głębię akustyczną:',
+            'srv_card3_item1': '<strong>Filmowy sound design:</strong> Dopasowane pejzaże dźwiękowe i atmosfery do filmów oraz reklam.',
+            'srv_card3_item2': '<strong>Synchronizacja:</strong> Precyzyjne dopasowanie dźwięku do obrazu dla pełnej immersji.',
+            'srv_card4_title': 'Podcasty i nagrania lektorskie',
+            'srv_card4_desc': 'Profesjonalne brzmienie dla Twojego przekazu:',
+            'srv_card4_item1': '<strong>Postprodukcja audio:</strong> Wyraźny głos, usuwanie szumów i płynny montaż odcinków podcastu.',
+
+            // Contact
+            'contact_title': 'KONTAKT',
+            'contact_intro': 'Zrealizujmy wspólnie Twój kolejny projekt audio. Napisz do mnie wiadomość lub zarezerwuj sesję w studiu.',
+            'contact_info_title': 'BEZPOŚREDNI KONTAKT',
+            'contact_info_desc': 'Cieszę się na każdą wiadomość i odpowiadam najszybciej jak to możliwe.',
+            'contact_info_response_time': 'Zazwyczaj w ciągu 24 godzin.',
+            'contact_info_hours': 'Wizyty w studiu po wcześniejszym umówieniu',
+            'contact_form_title': 'WYŚLIJ WIADOMOŚĆ',
+            'contact_label_name': 'IMIĘ I NAZWISKO',
+            'contact_ph_name': 'Twoje imię...',
+            'contact_label_email': 'E-MAIL',
+            'contact_ph_email': 'twoj@email.pl...',
+            'contact_label_subject': 'TEMAT',
+            'contact_opt_prod': 'Produkcja muzyczna / Beatmaking',
+            'contact_opt_mix': 'Miks i Mastering',
+            'contact_opt_video': 'Sound design wideo',
+            'contact_opt_other': 'Inne zapytanie',
+            'contact_label_msg': 'WIADOMOŚĆ',
+            'contact_ph_msg': 'Opisz krótko swój projekt...',
+            'contact_btn_send': 'WYŚLIJ WIADOMOŚĆ',
+            'contact_privacy_note': 'Wysyłając formularz, akceptujesz naszą <a href="privacy.html" style="color: var(--gold); text-decoration: underline;">Politykę prywatności</a>.',
+            'contact_del_title': '🔐 PRYWATNOŚĆ I ZAPYTANIA O DANE',
+            'contact_del_desc': 'Masz pytania dotyczące prywatności lub chcesz zgłosić wniosek o usunięcie danych? Napisz do nas przez ten formularz lub bezpośrednio na adres <a href="mailto:studio@waldemar-krucinski.com" style="color: var(--gold); text-decoration: underline;">studio@waldemar-krucinski.com</a>. Odpowiadamy niezwłocznie.',
+
+            // Landing & Store Notice
             'hero_cta_studio': 'URUCHOM STUDIO W SIECI',
             'hero_cta_loops': 'ODKRYJ BIBLIOTEKĘ PĘTLI',
             'store_badge_coming_soon': 'OFICJALNE WYDANIE WKRÓTCE',
             'store_pwa_title': 'Już teraz w pełni gotowy do działania:',
             'store_pwa_desc': 'Korzystaj z aplikacji V-Beatmaker Web Studio bezpośrednio w przeglądarce mobilnej lub zainstaluj ją na ekranie głównym!',
             'store_btn_seq': 'Przejdź do sekwencera',
-            'store_btn_close': 'Rozumiem',
+            'store_btn_close': 'Zamknij',
+            'store_modal_desc': 'Natywna aplikacja studyjna <strong class="gold-target">MOBILE STUDIO BEATMAKER</strong> dla <strong id="store-notice-target" class="gold-target">Store</strong> daje Ci pełną mobilną moc produkcji.',
+            'store_feat1': '<strong>Matryca 16 kroków:</strong> Perkusja, syntezatory i sekwencer basu z programowaniem w czasie rzeczywistym',
+            'store_feat2': '<strong>Sprzętowy rack studyjny:</strong> 10-kanałowy mikser master i 10-pasmowy korektor graficzny',
+            'store_feat3': '<strong>Silnik audio High-End:</strong> Eksport studyjnych plików master WAV i MP3 16-Bit / 44.1 kHz',
+            'store_feat4': '<strong>Sound design i produkcja:</strong> Waldemar Kruciński (HOFA Diploma i IHK Media Designer)',
             'feat_header_tag': 'NATYWNA ARCHITEKTURA MOBILNA',
             'feat_header_title': 'HIGH-END STUDIO AUDIO W TWOJEJ KIESZENI',
             'feat_header_subtitle': 'Opracowane na bazie 26 lat doświadczenia studyjnego. W 100% autonomiczne, bez opóźnień, zoptymalizowane pod ekrany dotykowe.',
@@ -272,6 +779,7 @@
         },
         'es': {
             'nav_studio': 'ESTUDIO & BEATCLOUD',
+            'nav_back_studio': '➔ VOLVER AL ESTUDIO',
             'nav_player': 'V-PLAYER',
             'nav_loops': 'BIBLIOTECA DE LOOPS',
             'nav_lyrics': 'LETRAS Y NOTAS',
@@ -279,21 +787,189 @@
             'nav_about': 'SOBRE MÍ',
             'nav_portfolio': 'PORTAFOLIO',
             'nav_contact': 'CONTACTO',
+            'nav_privacy': 'PRIVACIDAD Y AVISO LEGAL',
             'header_studio': 'STUDIO HANNOVER',
+            'aria_menu': 'Abrir menú',
+            'footer_copyright': '© Waldemar Krucinski 2026 | Diploma HOFA College y Diseñador de Medios Audio/Video IHK',
+            'footer_privacy': 'Privacidad y Aviso Legal',
+
+            // Lyrics & Notepad
             'note_hint': 'Escribe tus nuevas letras e ideas...',
             'note_btn_download': 'Guardar como .txt',
             'lyrics_copy': 'Copiar',
             'lyrics_save': 'Guardar',
             'lyrics_save_pdf': 'Guardar (PDF)',
             'lyrics_clear': 'Borrar',
-            'nav_privacy': 'AVISO LEGAL',
+            'lyrics_status_saved': 'Guardado ✓',
+            'lyrics_status_copied': 'Copiado ✓',
+            'lyrics_status_pdf': 'PDF guardado ✓',
+            'lyrics_status_cleared': 'Borrado ✓',
+            'lyrics_placeholder_studio': 'Escribe tus letras e ideas directamente sobre el ritmo...',
+            'lyrics_placeholder_player': 'Escribe tus letras e ideas mientras escuchas...',
+            'lyrics_placeholder_loops': 'Escribe tus letras e ideas sobre este loop...',
+            'lyrics_alert_empty': '¡Escribe primero algunas líneas en tu bloc de letras!',
+            'lyrics_confirm_clear': '¿Seguro que deseas borrar todo el texto?',
+            'lyrics_tip_open': 'Abrir bloc de letras',
+            'lyrics_tip_close': 'Cerrar letras',
+            'lyrics_tip_copy': 'Copiar al portapapeles',
+            'lyrics_tip_pdf': 'Guardar y descargar como PDF',
+            'lyrics_tip_clear': 'Borrar texto',
+
+            // Rotate Overlay
+            'rotate_title': 'BEATCLOUD EN HORIZONTAL',
+            'rotate_desc': 'Para disfrutar de los 16 pads, 10 canales y la consola master, gira tu dispositivo a <strong>modo horizontal</strong>.',
+            'rotate_dismiss': 'Continuar en modo vertical →',
+
+            // Sequencer & Recorder Tooltips & Modal
+            'tip_rew': 'Volver al inicio (Rewind)',
+            'tip_ff': 'Limpiar cuadrícula',
+            'tip_rec': 'Modo de grabación (REC)',
+            'tip_eq': 'Mostrar ecualizador gráfico de 10 bandas',
+            'tip_mixer': 'Mostrar mezclador de 10 canales',
+            'tip_fullscreen': 'Alternar pantalla completa',
+            'tip_close_eq': 'Cerrar ecualizador',
+            'tip_close_mixer': 'Cerrar mezclador',
+            'tip_close': 'Cerrar',
+            'tip_rec_vault': 'Búfer de grabación 250 MB y bóveda',
+            'tip_preview_track': 'Pulsa para escuchar muestra',
+            'tip_choose_sample': 'Elegir kit de sonido',
+            'tip_clear_track': 'Limpiar pista',
+            'rec_modal_title': 'GUARDAR GRABACIÓN (V-REC)',
+            'rec_label_name': 'Título / nombre del loop:',
+            'rec_label_format': 'Formato de audio (Estándar Estudio e iOS):',
+            'rec_fmt_wav_title': 'WAV (Estudio sin pérdida 44.1 kHz)',
+            'rec_fmt_wav_desc': 'Master de estudio 16-Bit • 100% nativo en iPad, iPhone y cualquier DAW',
+            'rec_fmt_mp3_title': 'MP3 (Universal Compacto)',
+            'rec_fmt_mp3_desc': 'Tamaño reducido • Ideal para compartir y almacenamiento móvil',
+            'rec_vault_label': 'BÚFER DE ALMACENAMIENTO (250 MB VAULT)',
+            'rec_btn_save_vault': 'Guardar en Búfer y V-Player',
+            'rec_btn_download': 'Descargar al dispositivo',
+            'rec_btn_discard': 'Descartar',
+            'rec_tip_save': 'Guardar en el búfer de 250 MB y abrir en V-Player',
+            'rec_tip_download': 'Descargar archivo de audio directamente a este dispositivo',
+            'rec_tip_discard': 'Descartar grabación',
+            'rec_toast_saved': 'Loop guardado',
+            'rec_toast_open_player': 'Escuchar en V-Player ▶',
+            'rec_toast_download': 'Descarga iniciada',
+            'rec_toast_discarded': 'Grabación descartada.',
+            'rec_buffer_full': 'Búfer REC lleno ({used} MB / 250 MB usados). Elimina grabaciones anteriores para liberar espacio.',
+            'rec_buffer_files_used': '{count} archivos en el búfer ({percent}% usado)',
+
+            // V-Player
+            'player_btn_files': '+ Archivos',
+            'player_btn_folder': '+ Carpeta',
+            'player_no_track': 'NINGUNA PISTA CARGADA',
+            'player_drop_hint': 'Arrastra archivos de audio aquí o pulsa <strong>+ Archivos</strong>',
+            'player_empty_title': 'Tu lista de reproducción está vacía',
+            'player_empty_desc': 'Arrastra archivos MP3, WAV, FLAC o M4A aquí o pulsa "+ Archivos"',
+            'player_drop_title': 'SUELTA ARCHIVOS DE AUDIO AQUÍ',
+            'player_drop_sub': 'Los archivos o carpetas se añadirán inmediatamente a la lista',
+            'player_alert_invalid': 'No se encontraron archivos de audio válidos (MP3, WAV, FLAC, M4A).',
+            'player_confirm_clear': '¿Seguro que deseas vaciar la lista de reproducción?',
+            'player_tip_files': 'Abrir archivos de audio',
+            'player_tip_folder': 'Importar carpeta de música',
+            'player_tip_demo': 'Cargar pistas demo de vir2ose Studio',
+            'player_tip_clear': 'Vaciar lista',
+            'player_tip_scrub': 'Pulsa para desplazarte',
+            'player_tip_mute': 'Silenciar / Activar sonido',
+            'player_tip_volume': 'Volumen',
+            'player_tip_shuffle': 'Reproducción aleatoria (Shuffle)',
+            'player_tip_prev': 'Pista anterior',
+            'player_tip_play': 'Reproducir / Pausa (Espacio)',
+            'player_tip_next': 'Siguiente pista',
+            'player_tip_repeat': 'Repetir',
+            'player_tip_remove': 'Quitar de la lista',
+            'player_repeat_off': 'Repetir: Desactivado',
+            'player_repeat_all': 'Repetir: Todo',
+            'player_repeat_one': 'Repetir: Una pista',
+
+            // Loop Library
+            'loops_title': 'BIBLIOTECA DE LOOPS',
+            'loops_subtitle': 'Loops de estudio exclusivos libres de derechos y plantillas de ritmo por VIR2OSE (44.1 kHz Studio WAV).',
+            'loops_tip_play': 'Previsualizar (Loop)',
+            'loops_tip_vplayer': 'Abrir en V-Player',
+            'loops_tip_download': 'Descargar WAV',
+
+            // Portfolio
+            'port_title': 'PORTAFOLIO DE SONIDO',
+            'port_subtitle': 'Descubre muestras de sonido exclusivas y producciones de VIR2OSE.',
+
+            // About
+            'about_title': 'SOBRE MÍ',
+            'about_intro': '¡Bienvenido! Me llamo Waldemar Krucinski. Mi trabajo profesional se apoya en tres pilares que combinan oficio creativo, formación certificada e innovación tecnológica: Producción Musical, Diseño de Medios y Sistemas de Red.',
+            'about_col1_title': '1. Música: Producción certificada',
+            'about_col1_text': 'Para mí, la música es un proceso integral al más alto nivel técnico. Como productor musical certificado (HOFA College Diploma), domino toda la cadena de producción, desde la primera idea hasta el master final.',
+            'about_col1_exp_title': 'Experiencia:',
+            'about_col1_exp_text': 'Planificación de proyectos, composición, diseño sonoro, grabación, edición, programación de baterías, mezcla y masterización.',
+            'about_col1_cert_title': 'Certificación:',
+            'about_col1_cert_text': 'Diploma oficial HOFA y certificaciones profesionales de audio.',
+            'about_col2_title': '2. Diseño de Medios: Imagen y sonido profesional',
+            'about_col2_text': 'En el mundo visual uno la narrativa creativa con la precisión técnica. Como diseñador de medios de imagen y sonido certificado por IHK, domino los estándares profesionales de toda la posproducción.',
+            'about_col2_skill_title': 'Habilidades:',
+            'about_col2_skill_text': 'Planificación de cámara, edición profesional (DaVinci Resolve Studio, Avid, FCP), animación, sincronización y producción audiovisual completa.',
+            'about_col3_title': '3. Redes y TI: Innovación y futuro',
+            'about_col3_text': 'El tercer pilar es mi pasión por los sistemas de red, la programación Web Audio moderna y el desarrollo asistido por IA, conectando la infraestructura digital con la ingeniería de sonido.',
+            'about_claim': '<strong>Mi compromiso:</strong> Ya sea acústica, imagen o sistemas digitales, apuesto por proyectos basados en conocimiento sólido, calidad doblemente certificada y tecnología de vanguardia.',
+
+            // Services
+            'services_title': 'SERVICIOS',
+            'services_intro': 'Gracias a mi doble titulación como Diseñador de Medios IHK y Productor Musical certificado, garantizo un flujo de trabajo que une creatividad y perfección técnica para cada proyecto.',
+            'srv_card1_title': 'El Especial "Studio Experience"',
+            'srv_card1_desc': '¿Has creado un beat o instrumental y buscas el salto definitivo de calidad? Ven directamente a mi estudio.',
+            'srv_card1_item1': '<strong>Grabación vocal:</strong> Graba tu voz en un entorno acústico profesional.',
+            'srv_card1_item2': '<strong>Producción integral:</strong> Me encargo de todo el proceso: edición precisa, mezcla creativa y masterización potente.',
+            'srv_card1_item3': '<strong>El resultado:</strong> Una canción o banda sonora lista para radio y plataformas de streaming.',
+            'srv_card1_footer': 'Ya seas de la región o viajes desde fuera, reserva tu día de sesión y eleva tu proyecto.',
+            'srv_card2_title': 'Producción musical e ingeniería',
+            'srv_card2_desc': 'Como productor musical certificado acompaño tu proyecto con excelencia técnica:',
+            'srv_card2_item1': '<strong>Grabación y edición:</strong> Tomas limpias y sincronización exacta para cada instrumento.',
+            'srv_card2_item2': '<strong>Programación de baterías:</strong> Ritmos contundentes y personalizados como base de tu tema.',
+            'srv_card2_item3': '<strong>Mezcla y masterización:</strong> Mezcla equilibrada y transparente con un master sólido en cualquier sistema.',
+            'srv_card3_title': 'Diseño sonoro para cine y vídeo',
+            'srv_card3_desc': 'Dale a tu contenido visual la profundidad acústica que merece:',
+            'srv_card3_item1': '<strong>Diseño sonoro cinematográfico:</strong> Paisajes sonoros y atmósferas a medida para cine y publicidad.',
+            'srv_card3_item2': '<strong>Sincronización:</strong> Ajuste preciso entre audio e imagen para un impacto inmersivo.',
+            'srv_card4_title': 'Podcasting y locución',
+            'srv_card4_desc': 'Sonido profesional para tu mensaje:',
+            'srv_card4_item1': '<strong>Posproducción de audio:</strong> Voces nítidas, eliminación de ruidos y ritmo fluido para tus episodios.',
+
+            // Contact
+            'contact_title': 'CONTACTO',
+            'contact_intro': 'Hagamos realidad tu próximo proyecto de audio juntos. Escríbeme un mensaje o reserva directamente una sesión en el estudio.',
+            'contact_info_title': 'CONTACTO DIRECTO',
+            'contact_info_desc': 'Me alegra recibir cada consulta y respondo con rapidez.',
+            'contact_info_response_time': 'Normalmente en menos de 24 horas.',
+            'contact_info_hours': 'Citas en el estudio con reserva previa',
+            'contact_form_title': 'ENVIAR UN MENSAJE',
+            'contact_label_name': 'NOMBRE',
+            'contact_ph_name': 'Tu nombre...',
+            'contact_label_email': 'CORREO ELECTRÓNICO',
+            'contact_ph_email': 'tu@correo.com...',
+            'contact_label_subject': 'ASUNTO',
+            'contact_opt_prod': 'Producción musical / Beatmaking',
+            'contact_opt_mix': 'Mezcla y Masterización',
+            'contact_opt_video': 'Diseño sonoro para vídeo',
+            'contact_opt_other': 'Otra consulta',
+            'contact_label_msg': 'MENSAJE',
+            'contact_ph_msg': 'Describe brevemente tu proyecto...',
+            'contact_btn_send': 'ENVIAR MENSAJE',
+            'contact_privacy_note': 'Al enviar aceptas nuestra <a href="privacy.html" style="color: var(--gold); text-decoration: underline;">Política de privacidad</a>.',
+            'contact_del_title': '🔐 PRIVACIDAD Y SOLICITUDES DE DATOS',
+            'contact_del_desc': '¿Tienes preguntas sobre tus datos o deseas solicitar su eliminación? Escríbenos mediante este formulario o directamente a <a href="mailto:studio@waldemar-krucinski.com" style="color: var(--gold); text-decoration: underline;">studio@waldemar-krucinski.com</a>. Atenderemos tu solicitud de inmediato.',
+
+            // Landing & Store Notice
             'hero_cta_studio': 'INICIAR ESTUDIO EN LA WEB',
             'hero_cta_loops': 'DESCUBRIR LOOP LIBRARY',
             'store_badge_coming_soon': 'LANZAMIENTO OFICIAL PRÓXIMAMENTE',
             'store_pwa_title': 'Ya totalmente operativo:',
             'store_pwa_desc': '¡Usa la PWA de V-Beatmaker Web Studio directamente en tu navegador móvil o instálala como aplicación de pantalla de inicio!',
             'store_btn_seq': 'Ir al secuenciador web',
-            'store_btn_close': 'Entendido',
+            'store_btn_close': 'Cerrar',
+            'store_modal_desc': 'La aplicación nativa <strong class="gold-target">MOBILE STUDIO BEATMAKER</strong> para <strong id="store-notice-target" class="gold-target">Store</strong> te ofrece potencia completa de producción móvil.',
+            'store_feat1': '<strong>Matriz de 16 pasos:</strong> Baterías, sintetizadores y secuenciador de bajos en tiempo real',
+            'store_feat2': '<strong>Rack de estudio:</strong> Mezclador master de 10 canales y ecualizador gráfico de 10 bandas',
+            'store_feat3': '<strong>Motor de audio High-End:</strong> Exportación master WAV y MP3 16-Bit / 44.1 kHz',
+            'store_feat4': '<strong>Diseño sonoro y producción:</strong> Waldemar Krucinski (HOFA Diploma e IHK Media Designer)',
             'feat_header_tag': 'ARQUITECTURA MÓVIL NATIVA',
             'feat_header_title': 'POTENCIA DE AUDIO HIGH-END EN TU BOLSILLO',
             'feat_header_subtitle': 'Diseñado con 26 años de experiencia en producción musical. 100% autónomo, latencia cero y optimizado para pantallas táctiles.',
@@ -359,14 +1035,45 @@
         }
     };
 
-    let currentLang = 'de';
+    let currentLang = 'en';
+    window.getCurrentLang = function () { return currentLang; };
+    window.t = function (key, fallback) {
+        const dict = translations[currentLang] || translations['en'];
+        if (dict && dict[key] !== undefined) return dict[key];
+        if (translations['en'] && translations['en'][key] !== undefined) return translations['en'][key];
+        return fallback !== undefined ? fallback : key;
+    };
+
     window.setLanguage = function (lang) {
         if (!translations[lang]) return;
         currentLang = lang;
+        document.documentElement.lang = lang;
+
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
-            if (translations[lang][key]) {
+            if (translations[lang][key] !== undefined) {
                 el.innerHTML = translations[lang][key];
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (translations[lang][key] !== undefined) {
+                el.setAttribute('placeholder', translations[lang][key]);
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-title]').forEach(el => {
+            const key = el.getAttribute('data-i18n-title');
+            if (translations[lang][key] !== undefined) {
+                el.setAttribute('title', translations[lang][key]);
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+            const key = el.getAttribute('data-i18n-aria');
+            if (translations[lang][key] !== undefined) {
+                el.setAttribute('aria-label', translations[lang][key]);
             }
         });
 
@@ -379,17 +1086,18 @@
             }
         });
 
-        // Toggle active state for language pills (Screen 4 style)
-        document.querySelectorAll('.lang-pill').forEach(pill => {
-            const pillLang = pill.getAttribute('data-lang');
+        // Toggle active state for language pills & flags
+        document.querySelectorAll('.lang-pill, .lang-flag').forEach(el => {
+            const pillLang = el.getAttribute('data-lang') || (el.getAttribute('alt') || '').toLowerCase();
             if (pillLang === lang) {
-                pill.classList.add('active');
+                el.classList.add('active');
             } else {
-                pill.classList.remove('active');
+                el.classList.remove('active');
             }
         });
 
         localStorage.setItem('vir2ose_lang', lang);
+        window.dispatchEvent(new CustomEvent('vir2ose-lang-changed', { detail: lang }));
     };
 
     // ──────────────── Store Notice Modal Handlers ────────────────
@@ -1128,7 +1836,7 @@
             });
 
             if (saved) {
-                window.showToast(`Loop gesichert: "${trackTitle}" ✓`, 'Im V-Player anhören ▶', () => {
+                window.showToast(`${window.t('rec_toast_saved', 'Loop saved')}: "${trackTitle}" ✓`, window.t('rec_toast_open_player', 'Listen in V-Player ▶'), () => {
                     window.location.href = 'player.html?autoPlay=true';
                 });
             }
@@ -1149,12 +1857,12 @@
         a.click();
         document.body.removeChild(a);
 
-        window.showToast(`Download gestartet: ${trackTitle}.${ext} ✓`);
+        window.showToast(`${window.t('rec_toast_download', 'Download started')}: ${trackTitle}.${ext} ✓`);
     };
 
     window.discardRecording = function () {
         window.closeRecSaveModal();
-        window.showToast('Aufnahme verworfen.');
+        window.showToast(window.t('rec_toast_discarded', 'Recording discarded.'));
     };
 
     // ──────────────── Toast Notification System ────────────────
@@ -1317,7 +2025,7 @@
             const nameBtn = document.createElement('button');
             nameBtn.className = 'track-name-btn';
             nameBtn.innerHTML = `<span style="color:${track.color};">${track.name}:</span>`;
-            nameBtn.title = 'Klicke zum Vorhören';
+            nameBtn.title = window.t('tip_preview_track', 'Tap to preview sound'); nameBtn.setAttribute('data-i18n-title', 'tip_preview_track');
             nameBtn.onclick = () => {
                 getAudioContext();
                 playTrackSound(trackIdx);
@@ -1329,7 +2037,7 @@
             // Direct Individual Sample Selector
             const sampleSelect = document.createElement('select');
             sampleSelect.className = 'track-sample-select';
-            sampleSelect.title = 'Sample wählen';
+            sampleSelect.title = window.t('tip_choose_sample', 'Choose sample kit'); sampleSelect.setAttribute('data-i18n-title', 'tip_choose_sample');
             sampleSelect.innerHTML = `
                 <option value="LoFi_Retro" ${trackKit[trackIdx] === 'LoFi_Retro' ? 'selected' : ''}>LoFi</option>
                 <option value="Organic" ${trackKit[trackIdx] === 'Organic' ? 'selected' : ''}>Organic</option>
@@ -1343,7 +2051,7 @@
             const clearBtn = document.createElement('button');
             clearBtn.className = 'btn-track-mini';
             clearBtn.innerText = 'x';
-            clearBtn.title = 'Spur leeren';
+            clearBtn.title = window.t('tip_clear_track', 'Clear track'); clearBtn.setAttribute('data-i18n-title', 'tip_clear_track');
             clearBtn.onclick = () => {
                 patternMatrix[trackIdx] = Array(16).fill(0);
                 renderMatrixPads();
@@ -1828,11 +2536,11 @@
         const input = document.getElementById('inpage-lyrics-input');
         if (!input) return;
         navigator.clipboard.writeText(input.value).then(() => {
-            showLyricsStatus('Kopiert ✓');
+            showLyricsStatus(window.t('lyrics_status_copied', 'Copied ✓'));
         }).catch(() => {
             input.select();
             document.execCommand('copy');
-            showLyricsStatus('Kopiert ✓');
+            showLyricsStatus(window.t('lyrics_status_copied', 'Copied ✓'));
         });
     };
 
@@ -1841,7 +2549,7 @@
         const input = document.getElementById('inpage-lyrics-input');
         const text = input ? input.value.trim() : '';
         if (!text) {
-            alert('Bitte schreibe zuerst einige Zeilen in dein Lyrics-Pad!');
+            alert(window.t('lyrics_alert_empty', 'Please write a few lines in your lyrics pad first!'));
             return;
         }
 
@@ -1930,7 +2638,7 @@ startxref
         a.href = URL.createObjectURL(blob);
         a.download = `vir2ose_lyrics_${Date.now()}.pdf`;
         a.click();
-        showLyricsStatus('PDF gespeichert ✓');
+        showLyricsStatus(window.t('lyrics_status_pdf', 'PDF saved ✓'));
 
         // Automatically store in 250 MB vault
         if (window.saveToRecBuffer) {
@@ -1948,12 +2656,12 @@ startxref
     window.clearInpageLyrics = function () {
         const input = document.getElementById('inpage-lyrics-input');
         if (!input) return;
-        if (input.value.trim() && !confirm('Möchtest du den gesamten Text wirklich leeren?')) {
+        if (input.value.trim() && !confirm(window.t('lyrics_confirm_clear', 'Do you really want to clear all text?'))) {
             return;
         }
         input.value = '';
         localStorage.removeItem('vir2ose_inpage_lyrics');
-        showLyricsStatus('Geleert ✓');
+        showLyricsStatus(window.t('lyrics_status_cleared', 'Cleared ✓'));
     };
 
     function showLyricsStatus(msg) {
@@ -2380,12 +3088,14 @@ startxref
                 clearTimeout(saveTimeout);
                 saveTimeout = setTimeout(() => {
                     localStorage.setItem('vir2ose_inpage_lyrics', inpageInput.value);
-                    showLyricsStatus('Gespeichert ✓');
+                    showLyricsStatus(window.t('lyrics_status_saved', 'Saved ✓'));
                 }, 800);
             });
         }
 
-        const savedLang = localStorage.getItem('vir2ose_lang') || 'de';
+        const browserLang = (navigator.language || 'en').toLowerCase().slice(0, 2);
+        const defaultLang = translations[browserLang] ? browserLang : 'en';
+        const savedLang = localStorage.getItem('vir2ose_lang') || defaultLang;
         if (translations[savedLang]) {
             window.setLanguage(savedLang);
         }

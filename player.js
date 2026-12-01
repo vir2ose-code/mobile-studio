@@ -236,6 +236,10 @@
         return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
     }
 
+    function tr(key, fallback) {
+        return (typeof window.t === 'function') ? window.t(key, fallback) : fallback;
+    }
+
     function renderPlaylist() {
         if (!playlistEl) return;
 
@@ -243,8 +247,8 @@
             playlistEl.innerHTML = `
                 <div id="empty-state" class="empty-playlist-msg">
                     <span class="empty-icon">🎵</span>
-                    <p>Deine Playlist ist noch leer</p>
-                    <span>Ziehe MP3, WAV, FLAC oder M4A Dateien hierher oder klicke auf „+ Dateien“</span>
+                    <p data-i18n="player_empty_title">${tr('player_empty_title', 'Your playlist is still empty')}</p>
+                    <span data-i18n="player_empty_desc">${tr('player_empty_desc', 'Drop MP3, WAV, FLAC, or M4A files here or tap "+ Files"')}</span>
                 </div>
             `;
             if (trackCounter) trackCounter.textContent = '0 / 0';
@@ -267,7 +271,7 @@
                 </div>
                 <div class="playlist-right">
                     <span class="pl-artist">${track.artist || 'vir2ose'} ${durationFormatted ? '• ' + durationFormatted : ''}</span>
-                    <button class="pl-del-btn" title="Aus Playlist entfernen">✕</button>
+                    <button class="pl-del-btn" data-i18n-title="player_tip_remove" title="${tr('player_tip_remove', 'Remove from playlist')}">✕</button>
                 </div>
             `;
 
@@ -330,8 +334,8 @@
             currentTrackIndex = -1;
             pauseAudio();
             audio.src = '';
-            if (currentTitle) currentTitle.textContent = 'KEIN TRACK GELADEN';
-            if (currentArtist) currentArtist.innerHTML = 'Ziehe Audiodateien ins Fenster oder klicke auf <strong>+ Dateien</strong>';
+            if (currentTitle) currentTitle.textContent = tr('player_no_track', 'NO TRACK LOADED');
+            if (currentArtist) currentArtist.innerHTML = tr('player_drop_hint', 'Drop audio files here or tap <strong>+ Files</strong>');
             if (coverImg) coverImg.src = 'SMARTPHONE_TABLET_ASSETS/Beatcloud_Emblem.png';
             if (currentTimeEl) currentTimeEl.textContent = '0:00';
             if (totalDurationEl) totalDurationEl.textContent = '0:00';
@@ -462,7 +466,11 @@
         repeatBtn.addEventListener('click', () => {
             repeatMode = (repeatMode + 1) % 3;
             repeatBtn.classList.toggle('active', repeatMode > 0);
-            repeatBtn.title = repeatMode === 0 ? 'Wiederholen: Aus' : repeatMode === 1 ? 'Wiederholen: Alle' : 'Wiederholen: Einzelsong';
+            repeatBtn.title = repeatMode === 0
+                ? tr('player_repeat_off', 'Repeat: Off')
+                : repeatMode === 1
+                    ? tr('player_repeat_all', 'Repeat: All')
+                    : tr('player_repeat_one', 'Repeat: One Track');
         });
     }
 
@@ -532,7 +540,7 @@
         if (!files || files.length === 0) return;
         const audioFiles = Array.from(files).filter(f => f.type.startsWith('audio/') || /\.(mp3|wav|flac|ogg|m4a|aac)$/i.test(f.name));
         if (audioFiles.length === 0) {
-            alert('Keine gültigen Audiodateien gefunden (MP3, WAV, FLAC, M4A).');
+            alert(tr('player_alert_invalid', 'No valid audio files found (MP3, WAV, FLAC, M4A).'));
             return;
         }
 
@@ -575,7 +583,7 @@
     if (btnClearPl) {
         btnClearPl.addEventListener('click', async () => {
             if (tracks.length === 0) return;
-            if (confirm('Möchtest du die Playlist wirklich leeren?')) {
+            if (confirm(tr('player_confirm_clear', 'Do you really want to clear the playlist?'))) {
                 tracks = [];
                 await clearDB();
                 removeTrack(0);
@@ -695,6 +703,14 @@
         };
         document.addEventListener('click', unlockAudio);
         document.addEventListener('touchstart', unlockAudio);
+    });
+
+    window.addEventListener('vir2ose-lang-changed', () => {
+        if (tracks.length === 0) {
+            if (currentTitle) currentTitle.textContent = tr('player_no_track', 'NO TRACK LOADED');
+            if (currentArtist) currentArtist.innerHTML = tr('player_drop_hint', 'Drop audio files here or tap <strong>+ Files</strong>');
+        }
+        renderPlaylist();
     });
 
 })();

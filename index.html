@@ -11,7 +11,7 @@
     <meta name="description"
         content="Mobile Studio & 16-Track Web Audio Sequencer by Waldemar Krucinski. 100% Offline PWA, Spatial 3D Audio & Sounddesign.">
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026.11v">
+    <link rel="stylesheet" href="style.css?v=2026.12a">
 </head>
 
 <body class="mobile-studio-body mobile-studio-landing">
@@ -63,13 +63,13 @@
 
             <div class="rotate-text-wrap">
                 <span class="rotate-gold-badge">PRO AUDIO EXPERIENCE</span>
-                <h3 class="rotate-title">BEATCLOUD IM QUERFORMAT</h3>
-                <p class="rotate-desc">Für die vollen 16 Step-Pads, 10 Kanalzüge und das Master-Mischpult bitte das Smartphone ins <strong>Querformat drehen</strong>.</p>
+                <h3 class="rotate-title" data-i18n="rotate_title">BEATCLOUD IN LANDSCAPE</h3>
+                <p class="rotate-desc" data-i18n="rotate_desc">For all 16 step pads, 10 mixer channels, and the master console, please rotate your device to <strong>landscape mode</strong>.</p>
             </div>
 
             <div class="rotate-actions">
-                <button class="btn-rotate-dismiss" onclick="dismissRotateOverlay()">
-                    Trotzdem im Hochformat nutzen →
+                <button class="btn-rotate-dismiss" onclick="dismissRotateOverlay()" data-i18n="rotate_dismiss">
+                    Continue in portrait mode →
                 </button>
             </div>
         </div>
@@ -107,7 +107,7 @@
     <header class="app-header" id="header">
         <div class="header-main-row">
             <div class="header-left">
-                <button class="hamburger-menu" onclick="toggleDrawer()" aria-label="Menü öffnen">
+                <button class="hamburger-menu" onclick="toggleDrawer()" aria-label="Open menu" data-i18n-aria="aria_menu">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -167,7 +167,7 @@
                            class="v-store-hotspot hotspot-google-play" 
                            onclick="openStoreNotice('Google Play Store', event)" 
                            role="button"
-                           title="Google Play Store (In Kürze verfügbar)"
+                           title="Google Play Store"
                            aria-label="Google Play Store">
                             <span class="hotspot-beacon"></span>
                         </a>
@@ -175,7 +175,7 @@
                            class="v-store-hotspot hotspot-app-store" 
                            onclick="openStoreNotice('Apple App Store', event)" 
                            role="button"
-                           title="Apple App Store (In Kürze verfügbar)"
+                           title="Apple App Store"
                            aria-label="Apple App Store">
                             <span class="hotspot-beacon"></span>
                         </a>
@@ -368,7 +368,7 @@
                                     <path d="M22 37L31 28L35.5 25L22 37Z" fill="#FF3B30"/>
                                     <path d="M31 22L38 18L35.5 25L31 22Z" fill="#FFCC00"/>
                                     <path d="M31 28L38 32L35.5 25L31 28Z" fill="#FF9500"/>
-                                    <text x="48" y="20" fill="#A0A5B5" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" letter-spacing="1">JETZT BEI</text>
+                                    <text x="48" y="20" fill="#A0A5B5" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" letter-spacing="1">GET IT ON</text>
                                     <text x="48" y="34" fill="#FFFFFF" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">Google Play</text>
                                 </svg>
                             </a>
@@ -377,7 +377,7 @@
                                     <rect width="165" height="50" rx="8" fill="#0A0B10" stroke="#c7b584" stroke-width="1.2"/>
                                     <path d="M32.5 25.5C32.5 22.8 34.7 21.4 34.8 21.3C33.5 19.5 31.6 19.2 30.9 19.1C29.3 19 27.7 20.1 26.9 20.1C26.1 20.1 24.8 19.1 23.5 19.1C21.8 19.1 20.2 20.1 19.3 21.6C17.5 24.7 18.9 29.3 20.6 31.8C21.5 33 22.5 34.4 23.8 34.3C25.1 34.2 25.6 33.5 27.2 33.5C28.8 33.5 29.2 34.3 30.6 34.3C32 34.3 32.9 33 33.7 31.8C34.7 30.4 35.1 29 35.2 28.9C35.1 28.8 32.5 27.8 32.5 25.5Z" fill="#FFFFFF"/>
                                     <path d="M29.8 17.5C30.5 16.6 31 15.4 30.8 14.2C29.8 14.2 28.5 14.9 27.8 15.7C27.2 16.4 26.7 17.6 26.9 18.8C28 18.9 29.1 18.3 29.8 17.5Z" fill="#FFFFFF"/>
-                                    <text x="48" y="20" fill="#A0A5B5" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" letter-spacing="1">LADEN IM</text>
+                                    <text x="48" y="20" fill="#A0A5B5" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" letter-spacing="1">DOWNLOAD ON</text>
                                     <text x="48" y="34" fill="#FFFFFF" font-family="'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">App Store</text>
                                 </svg>
                             </a>
@@ -401,22 +401,22 @@
                         <button id="btn-stop" class="rack-btn btn-stop" onclick="sequencerStop()" title="Stop Sequencer">
                             <svg class="rack-btn-icon" width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg> STOP
                         </button>
-                        <button id="btn-rew" class="rack-btn btn-rew" onclick="sequencerRewind()" title="An den Anfang springen (Rewind)">
+                        <button id="btn-rew" class="rack-btn btn-rew" onclick="sequencerRewind()" data-i18n-title="tip_rew" title="Jump to start (Rewind)">
                             <svg class="rack-btn-icon" width="12" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,5 4,12 12,19"/><polygon points="20,5 12,12 20,19"/></svg> REW
                         </button>
                         <button id="btn-ff" class="rack-btn btn-ff" onclick="sequencerClearAll()" title="Clear Grid / Fast Forward">
                             <svg class="rack-btn-icon" width="12" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="3,5 11,12 3,19"/><polygon points="12,5 20,12 12,19"/></svg> FF
                         </button>
-                        <button id="btn-rec" class="rack-btn btn-rec" onclick="sequencerToggleRec()" title="Aufnahme-Modus">
+                        <button id="btn-rec" class="rack-btn btn-rec" onclick="sequencerToggleRec()" data-i18n-title="tip_rec" title="Recording mode (REC)">
                             <span class="rec-dot"></span> REC
                         </button>
-                        <button id="btn-toggle-eq" class="rack-btn btn-eq" onclick="toggleEqualizer()" title="10-Band Graphic Equalizer einblenden">
+                        <button id="btn-toggle-eq" class="rack-btn btn-eq" onclick="toggleEqualizer()" data-i18n-title="tip_eq" title="Toggle 10-Band Graphic Equalizer">
                             EQUALIZER
                         </button>
-                        <button id="btn-toggle-mixer" class="rack-btn btn-mixer" onclick="toggleMixer()" title="10-Kanal Mischpult einblenden">
+                        <button id="btn-toggle-mixer" class="rack-btn btn-mixer" onclick="toggleMixer()" data-i18n-title="tip_mixer" title="Toggle 10-Channel Mixer">
                             MIXER
                         </button>
-                        <button id="btn-fullscreen" class="rack-btn btn-fullscreen" onclick="toggleAppFullscreen()" title="Vollbild-Modus (Suchleiste ausblenden)">
+                        <button id="btn-fullscreen" class="rack-btn btn-fullscreen" onclick="toggleAppFullscreen()" data-i18n-title="tip_fullscreen" title="Toggle fullscreen mode">
                             ⛶
                         </button>
                     </div>
@@ -427,7 +427,7 @@
                             <span class="badge-main">BEATCLOUD</span>
                             <span class="badge-author"><span class="badge-by">by</span> <span class="badge-brand">vir2osesound</span></span>
                         </div>
-                        <div class="rec-buffer-pill" title="250 MB Aufnahme-Puffer & Vault">REC: 0.0 / 250 MB</div>
+                        <div class="rec-buffer-pill" data-i18n-title="tip_rec_vault" title="250 MB Recording Buffer & Vault">REC: 0.0 / 250 MB</div>
                     </div>
                 </div>
 
@@ -494,7 +494,7 @@
                 <div class="sequencer-rack-panel sequencer-eq-panel" id="sequencer-eq-panel">
                     <div class="rack-panel-header">
                         <span class="rack-panel-title">10-BAND GRAPHIC EQUALIZER</span>
-                        <button class="rack-close-btn" onclick="toggleEqualizer(false)" title="Equalizer schließen">&times;</button>
+                        <button class="rack-close-btn" onclick="toggleEqualizer(false)" data-i18n-title="tip_close_eq" title="Close Equalizer">&times;</button>
                     </div>
                     <div class="rack-panel-body">
                         <div class="eq-bands-grid" id="eq-bands-grid">
@@ -534,7 +534,7 @@
                 <div class="sequencer-rack-panel sequencer-mixer-panel" id="sequencer-mixer-panel">
                     <div class="rack-panel-header">
                         <span class="rack-panel-title">10-TRACK HARDWARE MIXER</span>
-                        <button class="rack-close-btn" onclick="toggleMixer(false)" title="Mixer schließen">&times;</button>
+                        <button class="rack-close-btn" onclick="toggleMixer(false)" data-i18n-title="tip_close_mixer" title="Close Mixer">&times;</button>
                     </div>
                     <div class="rack-panel-body">
                         <div class="mixer-channels-grid" id="mixer-channels-grid">
@@ -579,9 +579,9 @@
                 <div class="rec-modal-header">
                     <div class="rec-modal-title-wrap">
                         <span class="rec-modal-dot"></span>
-                        <h3 class="rec-modal-title">AUFNAHME SICHERN (V-REC)</h3>
+                        <h3 class="rec-modal-title" data-i18n="rec_modal_title">SAVE RECORDING (V-REC)</h3>
                     </div>
-                    <button class="rec-modal-close" onclick="closeRecSaveModal()" title="Schließen">✕</button>
+                    <button class="rec-modal-close" onclick="closeRecSaveModal()" data-i18n-title="tip_close" title="Close">✕</button>
                 </div>
 
                 <div class="rec-modal-body">
@@ -598,22 +598,22 @@
                     </div>
 
                     <div class="rec-field-group">
-                        <label for="rec-track-name" class="rec-label">Titel / Name des Loops:</label>
+                        <label for="rec-track-name" class="rec-label" data-i18n="rec_label_name">Loop Title / Name:</label>
                         <input type="text" id="rec-track-name" class="rec-input-name" value="Beatcloud_Loop_120BPM_1" spellcheck="false" autocomplete="off">
                     </div>
 
                     <div class="rec-format-group">
-                        <span class="rec-label">Format-Auswahl (Studio & iOS Standard):</span>
+                        <span class="rec-label" data-i18n="rec_label_format">Audio Format (Studio & iOS Standard):</span>
                         <div class="rec-format-options">
                             <label class="rec-format-pill active" id="format-pill-wav">
                                 <input type="radio" name="rec-format" value="wav" checked onchange="onRecFormatChange('wav')">
-                                <span class="format-title">WAV (Studio Lossless 44.1 kHz)</span>
-                                <span class="format-desc">16-Bit Studio-Master • 100% nativ auf iPad, iPhone & allen DAWs</span>
+                                <span class="format-title" data-i18n="rec_fmt_wav_title">WAV (Studio Lossless 44.1 kHz)</span>
+                                <span class="format-desc" data-i18n="rec_fmt_wav_desc">16-Bit Studio Master • 100% native on iPad, iPhone & all DAWs</span>
                             </label>
                             <label class="rec-format-pill" id="format-pill-mp3">
                                 <input type="radio" name="rec-format" value="mp3" onchange="onRecFormatChange('mp3')">
-                                <span class="format-title">MP3 (Universal Kompakt)</span>
-                                <span class="format-desc">Kompakte Dateigröße • Ideal für Streaming & mobilen Puffer</span>
+                                <span class="format-title" data-i18n="rec_fmt_mp3_title">MP3 (Universal Compact)</span>
+                                <span class="format-desc" data-i18n="rec_fmt_mp3_desc">Compact file size • Ideal for sharing & mobile storage</span>
                             </label>
                         </div>
                     </div>
@@ -621,7 +621,7 @@
                     <!-- 250 MB REC-Puffer Vault Gauge -->
                     <div class="rec-buffer-gauge-wrap">
                         <div class="rec-buffer-gauge-header">
-                            <span>SPEICHER-PUFFER (250 MB VAULT)</span>
+                            <span data-i18n="rec_vault_label">STORAGE BUFFER (250 MB VAULT)</span>
                             <span id="rec-buffer-text">REC: 0.0 / 250 MB</span>
                         </div>
                         <div class="rec-buffer-bar-track">
@@ -631,14 +631,14 @@
                 </div>
 
                 <div class="rec-modal-footer">
-                    <button class="rec-btn-action rec-btn-save" onclick="confirmSaveRecording()" title="Im 250 MB Puffer speichern und direkt an den V-Player übergeben">
-                        <span>💾</span> In Puffer & V-Player sichern
+                    <button class="rec-btn-action rec-btn-save" onclick="confirmSaveRecording()" data-i18n-title="rec_tip_save" title="Save to the 250 MB buffer and open directly in V-Player">
+                        <span>💾</span> <span data-i18n="rec_btn_save_vault">Save to Vault & V-Player</span>
                     </button>
-                    <button class="rec-btn-action rec-btn-download" onclick="downloadRecordingDirectly()" title="Audiodatei direkt auf dieses Gerät herunterladen">
-                        <span>⬇️</span> Auf Gerät laden
+                    <button class="rec-btn-action rec-btn-download" onclick="downloadRecordingDirectly()" data-i18n-title="rec_tip_download" title="Download audio file directly to this device">
+                        <span>⬇️</span> <span data-i18n="rec_btn_download">Save to Device</span>
                     </button>
-                    <button class="rec-btn-action rec-btn-discard" onclick="discardRecording()" title="Aufnahme verwerfen">
-                        <span>✕</span> Verwerfen
+                    <button class="rec-btn-action rec-btn-discard" onclick="discardRecording()" data-i18n-title="rec_tip_discard" title="Discard recording">
+                        <span>✕</span> <span data-i18n="rec_btn_discard">Discard</span>
                     </button>
                 </div>
             </div>
@@ -649,28 +649,28 @@
     <!-- ──────────────── Store Notice Modal (Google Play & App Store Release Announcement) ──────────────── -->
     <div id="store-notice-modal" class="store-notice-overlay" style="display:none;" onclick="if(event.target===this) closeStoreNotice()" role="dialog" aria-modal="true" aria-labelledby="store-notice-title">
         <div class="store-notice-card">
-            <button class="store-notice-close" onclick="closeStoreNotice()" aria-label="Schließen">✕</button>
+            <button class="store-notice-close" onclick="closeStoreNotice()" aria-label="Close" data-i18n-aria="tip_close">✕</button>
             <div class="store-notice-badge" data-i18n="store_badge_coming_soon">OFFIZIELLER RELEASE IN KÜRZE</div>
             <h3 id="store-notice-title" class="store-notice-title">GOOGLE PLAY STORE</h3>
-            <p id="store-notice-desc" class="store-notice-desc">
-                Die native Studio-App <strong class="gold-target">V-BEATMAKER MOBILE</strong> für <strong id="store-notice-target" class="gold-target">Google Play</strong> wird derzeit für den weltweiten Store-Release vorbereitet.
+            <p id="store-notice-desc" class="store-notice-desc" data-i18n="store_modal_desc">
+                The native studio app <strong class="gold-target">MOBILE STUDIO BEATMAKER</strong> for <strong id="store-notice-target" class="gold-target">Store</strong> gives you complete mobile production power.
             </p>
             <div class="store-notice-features-box">
                 <div class="store-feature-item">
                     <span class="feat-icon">🎛️</span>
-                    <span><strong>16-Spur Matrix:</strong> Drums, Synths & Bassline-Sequencer mit Echtzeit-Step-Programmierung</span>
+                    <span data-i18n="store_feat1"><strong>16-Step Matrix:</strong> Drums, synths & bassline sequencer with real-time step programming</span>
                 </div>
                 <div class="store-feature-item">
                     <span class="feat-icon">🎚️</span>
-                    <span><strong>Studio Hardware Rack:</strong> 10-Kanal Master Mixer & 10-Band Parametric Equalizer</span>
+                    <span data-i18n="store_feat2"><strong>Studio Hardware Rack:</strong> 10-channel master mixer & 10-band graphic equalizer</span>
                 </div>
                 <div class="store-feature-item">
                     <span class="feat-icon">🔊</span>
-                    <span><strong>High-End Audio Engine:</strong> 16-Bit / 44.1 kHz Studio-Master WAV & MP3 Export</span>
+                    <span data-i18n="store_feat3"><strong>High-End Audio Engine:</strong> 16-Bit / 44.1 kHz studio master WAV & MP3 export</span>
                 </div>
                 <div class="store-feature-item">
                     <span class="feat-icon">🪐</span>
-                    <span><strong>Sounddesign & Produktion:</strong> Waldemar Krucinski (HOFA Diploma & IHK Mediengestalter)</span>
+                    <span data-i18n="store_feat4"><strong>Sound Design & Production:</strong> Waldemar Krucinski (HOFA Diploma & IHK Media Designer)</span>
                 </div>
             </div>
             <div class="store-notice-actions">
@@ -684,24 +684,24 @@
     <!-- Footer -->
     <footer class="site-footer">
         <p>
-            <span>© Waldemar Krucinski 2026 | HOFA College Diploma & IHK Mediengestalter Bild & Ton</span>
+            <span data-i18n="footer_copyright">© Waldemar Krucinski 2026 | HOFA College Diploma & IHK Mediengestalter Bild & Ton</span>
             <span class="footer-sep">|</span>
-            <a href="privacy.html" class="footer-link">Datenschutz & Impressum</a>
+            <a href="privacy.html" class="footer-link" data-i18n="footer_privacy">Datenschutz & Impressum</a>
         </p>
     </footer>
 
     <!-- Showcase Image Zoom Lightbox Modal -->
     <div id="showcase-lightbox" class="showcase-lightbox" onclick="closeShowcaseLightbox()">
         <div class="lightbox-dialog" onclick="event.stopPropagation()">
-            <button class="lightbox-close" onclick="closeShowcaseLightbox()" aria-label="Schließen">✕</button>
+            <button class="lightbox-close" onclick="closeShowcaseLightbox()" aria-label="Close" data-i18n-aria="tip_close">✕</button>
             <img id="lightbox-img" src="" alt="Vergrößerte Ansicht">
             <p id="lightbox-caption" class="lightbox-caption"></p>
         </div>
     </div>
 
     <!-- Core Scripts -->
-    <script src="rec_buffer.js?v=2026.11v" defer></script>
-    <script src="script.js?v=2026.11v" defer></script>
+    <script src="rec_buffer.js?v=2026.12a" defer></script>
+    <script src="script.js?v=2026.12a" defer></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

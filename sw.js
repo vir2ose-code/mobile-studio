@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mobile-studio-pwa-v2026.11v';
+const CACHE_NAME = 'mobile-studio-pwa-v2026.12a';
 const urlsToCache = [
     './',
     './index.html',

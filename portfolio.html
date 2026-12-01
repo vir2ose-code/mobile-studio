@@ -9,7 +9,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#07070a">
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026.11v">
+    <link rel="stylesheet" href="style.css?v=2026.12a">
 </head>
 
 <body class="mobile-studio-body">
@@ -55,7 +55,7 @@
     <header class="app-header" id="header">
         <div class="header-main-row">
             <div class="header-left">
-                <button class="hamburger-menu" onclick="toggleDrawer()" aria-label="Menü öffnen">
+                <button class="hamburger-menu" onclick="toggleDrawer()" aria-label="Open menu" data-i18n-aria="aria_menu">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -260,7 +260,7 @@
 
                 <!-- Dedicated LYRICS Trigger Button directly under Portfolio Samples (Screen 3) -->
                 <div class="portfolio-lyrics-wrap" style="display: flex; justify-content: center; margin-top: 40px; margin-bottom: 12px;">
-                    <button id="btn-open-lyrics" class="rack-btn btn-external-lyrics" onclick="toggleLyricsMode()" title="Lyrics-Notizblock direkt im Sound Portfolio öffnen">
+                    <button id="btn-open-lyrics" class="rack-btn btn-external-lyrics" onclick="toggleLyricsMode()" data-i18n-title="lyrics_tip_open" title="Open lyrics notepad">
                         <svg class="rack-btn-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg> LYRICS
                     </button>
                 </div>
@@ -270,29 +270,29 @@
                     <div class="lyrics-glass-box">
                         <div class="lyrics-header-row">
                             <div class="lyrics-badge">
-                                <span class="lyrics-title">LYRICS & NOTIZEN</span>
+                                <span class="lyrics-title" data-i18n="nav_lyrics">LYRICS & NOTIZEN</span>
                                 <span class="lyrics-pencil">✎</span>
                             </div>
-                            <button class="btn-close-lyrics" onclick="toggleLyricsMode()" title="Lyrics schließen">✕</button>
+                            <button class="btn-close-lyrics" onclick="toggleLyricsMode()" data-i18n-title="lyrics_tip_close" title="Close lyrics">✕</button>
                         </div>
-                        <textarea id="inpage-lyrics-input" class="lyrics-glass-input" placeholder="Schreibe deine Songtexte & Ideen direkt beim Hören..." spellcheck="false"></textarea>
+                        <textarea id="inpage-lyrics-input" class="lyrics-glass-input" data-i18n-placeholder="lyrics_placeholder_player" placeholder="Write your song lyrics & ideas while listening..." spellcheck="false"></textarea>
                         <div class="lyrics-toolbar-row">
-                            <button class="btn-lyrics-tool" onclick="copyInpageLyrics()" title="In Zwischenablage kopieren">
+                            <button class="btn-lyrics-tool" onclick="copyInpageLyrics()" data-i18n-title="lyrics_tip_copy" title="Copy to clipboard">
                                 <span>📋</span> <span data-i18n="lyrics_copy">Copy</span>
                             </button>
-                            <button class="btn-lyrics-tool btn-pdf-tool" onclick="downloadLyricsPdf()" title="Als PDF speichern & herunterladen">
+                            <button class="btn-lyrics-tool btn-pdf-tool" onclick="downloadLyricsPdf()" data-i18n-title="lyrics_tip_pdf" title="Save & download as PDF">
                                 <span>📄</span> <span data-i18n="lyrics_save_pdf">Save (PDF)</span>
                             </button>
-                            <button class="btn-lyrics-tool" onclick="clearInpageLyrics()" title="Text leeren">
+                            <button class="btn-lyrics-tool" onclick="clearInpageLyrics()" data-i18n-title="lyrics_tip_clear" title="Clear text">
                                 <span>✕</span> <span data-i18n="lyrics_clear">Clear</span>
                             </button>
-                            <span id="lyrics-status" class="lyrics-status">Gespeichert ✓</span>
+                            <span id="lyrics-status" class="lyrics-status" data-i18n="lyrics_status_saved">Gespeichert ✓</span>
                         </div>
                     </div>
                 </section>
 
                 <div style="text-align: center; margin-top: 20px; margin-bottom: 40px;">
-                    <a href="index.html" class="btn-back-studio" data-i18n="nav_studio">ZURÜCK ZUM STUDIO</a>
+                    <a href="index.html" class="btn-back-studio" data-i18n="nav_back_studio">➔ ZURÜCK ZUM STUDIO</a>
                 </div>
             </div>
         </section>
@@ -306,8 +306,8 @@
         </p>
     </footer>
 
-    <script src="rec_buffer.js?v=2026.11v"></script>
-    <script src="script.js?v=2026.11v"></script>
+    <script src="rec_buffer.js?v=2026.12a"></script>
+    <script src="script.js?v=2026.12a"></script>
 </body>
 
 </html>

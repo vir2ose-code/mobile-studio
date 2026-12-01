@@ -70,10 +70,23 @@
 <body>
     <div class="container">
         <h1>OFFLINE</h1>
-        <p>Du hast aktuell keine Internetverbindung. Bitte prüfe deine Netzwerkverbindung, um VIR2OSE Studio weiterhin
-            nutzen zu können.</p>
-        <a href="index.html">NOCHMAL VERSUCHEN</a>
+        <p id="offline-msg">You currently have no internet connection. Please check your network connection to continue using Mobile Studio.</p>
+        <a href="index.html" id="offline-btn">TRY AGAIN</a>
     </div>
+    <script>
+        (function () {
+            const lang = (localStorage.getItem('vir2ose_lang') || (navigator.language || 'en').slice(0, 2)).toLowerCase();
+            const texts = {
+                de: ['Du hast aktuell keine Internetverbindung. Bitte prüfe deine Netzwerkverbindung, um Mobile Studio weiterhin nutzen zu können.', 'NOCHMAL VERSUCHEN'],
+                en: ['You currently have no internet connection. Please check your network connection to continue using Mobile Studio.', 'TRY AGAIN'],
+                pl: ['Obecnie brak połączenia z internetem. Sprawdź połączenie sieciowe, aby dalej korzystać z Mobile Studio.', 'SPRÓBUJ PONOWNIE'],
+                es: ['Actualmente no tienes conexión a internet. Comprueba tu red para seguir usando Mobile Studio.', 'REINTENTAR']
+            };
+            const t = texts[lang] || texts.en;
+            document.getElementById('offline-msg').textContent = t[0];
+            document.getElementById('offline-btn').textContent = t[1];
+        })();
+    </script>
 </body>
 
 </html>
